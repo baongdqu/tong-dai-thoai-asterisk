@@ -11,6 +11,9 @@ triển khai thực tế trên 2 máy ảo VMware.
 ![Tests](https://img.shields.io/badge/tests-44%2F44%20PASS-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
+> 📦 **[Tải bản nộp đầy đủ (ZIP 12.5 MB)](https://github.com/baongdqu/tong-dai-thoai-asterisk/releases/latest)**
+> — gồm báo cáo, ảnh minh chứng, video demo, cấu hình và âm thanh.
+
 ---
 
 ## 📋 Mục lục
