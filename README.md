@@ -322,10 +322,11 @@ Xem ở [`screenshots/output/`](screenshots/output/) — mỗi bộ có 3 dạng
 | File | Thời lượng | Đặc điểm |
 |---|---|---|
 | `demo-project2.mp4` | 3:12 | Quay màn hình Windows Terminal thật, có tiếng |
-| `demo-project2-full.mp4` | 1:16 | **Render từ text — đầy đủ 100%, không bị cửa sổ che** |
+| `demo-project2-full.mp4` | 1:38 | **Render từ text — đầy đủ 100%, không bị cửa sổ che** |
 
-Bản `full` chia 19 cảnh · 41 trang, mỗi trang ≤ 26 dòng để đọc được trên video,
-có bộ đếm "cảnh 5/19 · trang 3/3" ở góc phải.
+Bản `full`: **2358 frame = 98.25 giây**, đủ **21/21 mốc**
+(intro + 19 cảnh + outro), 41 trang, mỗi trang ≤ 26 dòng. Có bộ đếm
+"cảnh 5/19 · trang 3/3" góc phải và đã verify bằng `verify_video.py`.
 
 ### 📕 Báo cáo PDF
 
@@ -430,7 +431,7 @@ project-tong-dai-thoai/
 ├── BaoCao_Nhom08.pdf            # 📕 BÁO CÁO 27 TRANG, 15 ảnh nhúng
 ├── BaoCao_Nhom08.html           #    cùng nội dung dạng web
 ├── demo-project2.mp4            # 🎬 video quay màn hình thật (3:12)
-├── demo-project2-full.mp4       # 🎬 video render từ text, ĐẦY ĐỦ (1:16)
+├── demo-project2-full.mp4       # 🎬 video render từ text, ĐẦY ĐỦ (1:38 · 2358 frame)
 ├── demo-audio.mp3               # 🔊 12 lời chào ghép (104s)
 │
 ├── README.md
