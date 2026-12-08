@@ -1,0 +1,13 @@
+TITLE: 1. PHIÊN BẢN ASTERISK — HAI TỔNG ĐÀI ĐỘC LẬP
+SUB: Cả 2 máy ảo VMware chạy Asterisk 1.6.2.24; B là bản clone đã đổi UUID/MAC
+=================== TỔNG ĐÀI A — 192.168.209.144 ===================
+Asterisk 1.6.2.24 built by root @ localhost.localdomain on a i686 running Linux on 2026-12-07 01:44:29 UTC
+
+System uptime: 55 minutes, 42 seconds
+Last reload: 55 minutes, 42 seconds
+
+=================== TỔNG ĐÀI B — 192.168.209.145 ===================
+Asterisk 1.6.2.24 built by root @ localhost.localdomain on a i686 running Linux on 2026-12-07 01:44:29 UTC
+
+System uptime: 52 minutes, 17 seconds
+Last reload: 52 minutes, 17 seconds

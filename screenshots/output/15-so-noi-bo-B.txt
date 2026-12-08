@@ -1,0 +1,14 @@
+TITLE: 15. SỐ NỘI BỘ — TỔNG ĐÀI B
+SUB: 1101 · 1102 (SIP) · 0951000008 (IAX) · trunk ToA
+===== SIP PEERS =====
+Name/username              Host            Dyn Nat ACL Port     Status
+1101                       (Unspecified)    D   N      5060     UNKNOWN
+1102                       (Unspecified)    D   N      5060     UNKNOWN
+fromA-sip                  192.168.209.144      N      5060     OK (4 ms)
+3 sip peers [Monitored: 1 online, 2 offline Unmonitored: 0 online, 0 offline]
+
+===== IAX2 PEERS =====
+Name/Username    Host                 Mask             Port          Status
+0951000008       (Unspecified)   (D)  255.255.255.255  0             UNKNOWN
+ToA/ToB          192.168.209.144 (S)  255.255.255.255  4569 (T)      OK (5 ms)
+2 iax2 peers [1 online, 1 offline, 0 unmonitored]

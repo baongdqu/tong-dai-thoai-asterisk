@@ -1,0 +1,32 @@
+TITLE: 11. CÁC MODULE TÍNH NĂNG ĐÃ NẠP
+SUB: app_meetme · app_queue · app_voicemail · chan_sip · chan_iax2 · app_mixmonitor
+Module                         Description                              Use Count
+0 modules loaded
+
+Module                         Description                              Use Count
+app_queue.so                   True Call Queueing                       0
+1 modules loaded
+
+Module                         Description                              Use Count
+app_voicemail.so               Comedian Mail (Voicemail System)         0
+1 modules loaded
+
+Module                         Description                              Use Count
+chan_sip.so                    Session Initiation Protocol (SIP)        0
+1 modules loaded
+
+Module                         Description                              Use Count
+chan_iax2.so                   Inter Asterisk eXchange (Ver 2)          0
+1 modules loaded
+
+Module                         Description                              Use Count
+app_mixmonitor.so              Mixed Audio Monitoring Application       0
+1 modules loaded
+
+Module                         Description                              Use Count
+app_playback.so                Sound File Playback Application          0
+1 modules loaded
+
+Module                         Description                              Use Count
+app_dial.so                    Dialing Application                      0
+1 modules loaded

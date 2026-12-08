@@ -1,0 +1,79 @@
+TITLE: 5. MENU IVR 5 PHÍM — TOÀN BỘ CODE
+SUB: [ivr-main] + 4 ngữ cảnh con, xử lý phím sai (i) và hết giờ (t)
+===== NGU CANH [ivr-main] =====
+[ Context 'ivr-main' created by 'pbx_config' ]
+  '1' =>            1. Goto(ivr-sales,s,1)                        [pbx_config]
+  '2' =>            1. Goto(ivr-tech,s,1)                         [pbx_config]
+  '3' =>            1. Goto(ivr-hr,s,1)                           [pbx_config]
+  '4' =>            1. Goto(ivr-feedback,s,1)                     [pbx_config]
+  '5' =>            1. Set(IVR_TRIES=0)                           [pbx_config]
+                    2. Goto(ivr-main,s,menu)                      [pbx_config]
+  'i' =>            1. Playback(custom/invalid-option)            [pbx_config]
+                    2. Goto(ivr-main,s,menu)                      [pbx_config]
+  's' =>            1. Answer()                                   [pbx_config]
+                    2. Wait(1)                                    [pbx_config]
+                    3. Set(IVR_TRIES=0)                           [pbx_config]
+     [menu]         4. Set(TIMEOUT(digit)=4)                      [pbx_config]
+                    5. Set(TIMEOUT(response)=12)                  [pbx_config]
+                    6. Background(custom/welcome-abc)             [pbx_config]
+                    7. Goto(ivr-main,t,1)                         [pbx_config]
+  't' =>            1. Set(IVR_TRIES=$[${IVR_TRIES} + 1])         [pbx_config]
+                    2. GotoIf($[${IVR_TRIES} >= 3]?bye)           [pbx_config]
+                    3. Playback(custom/no-input)                  [pbx_config]
+                    4. Goto(ivr-main,s,menu)                      [pbx_config]
+     [bye]          5. Playback(custom/goodbye)                   [pbx_config]
+                    6. Hangup()                                   [pbx_config]
+
+-= 8 extensions (21 priorities) in 1 context. =-
+
+===== NGU CANH [ivr-sales] =====
+[ Context 'ivr-sales' created by 'pbx_config' ]
+  's' =>            1. NoOp(=== IVR phim 1: Phong Ban hang ===)   [pbx_config]
+                    2. Playback(custom/sales-hold)                [pbx_config]
+                    3. Queue(sales-queue,,,,90)                   [pbx_config]
+                    4. NoOp(=== Ket qua hang doi: ${QUEUESTATUS} ===) [pbx_config]
+                    5. GotoIf($["${QUEUESTATUS}" = "TIMEOUT"]?noagent) [pbx_config]
+                    6. GotoIf($["${QUEUESTATUS}" = "JOINEMPTY"]?noagent) [pbx_config]
+                    7. GotoIf($["${QUEUESTATUS}" = "LEAVEEMPTY"]?noagent) [pbx_config]
+                    8. GotoIf($["${QUEUESTATUS}" = "FULL"]?noagent) [pbx_config]
+                    9. Hangup()                                   [pbx_config]
+     [noagent]      10. Playback(custom/sales-busy)               [pbx_config]
+                    11. VoiceMail(8080@default,s)                 [pbx_config]
+                    12. Hangup()                                  [pbx_config]
+
+-= 1 extension (12 priorities) in 1 context. =-
+
+===== NGU CANH [ivr-tech] =====
+[ Context 'ivr-tech' created by 'pbx_config' ]
+  's' =>            1. NoOp(=== IVR phim 2: Phong Ky thuat ===)   [pbx_config]
+                    2. Playback(custom/tech-hold)                 [pbx_config]
+                    3. Queue(tech-queue,,,,90)                    [pbx_config]
+                    4. NoOp(=== Ket qua hang doi: ${QUEUESTATUS} ===) [pbx_config]
+                    5. GotoIf($["${QUEUESTATUS}" = "TIMEOUT"]?noagent) [pbx_config]
+                    6. GotoIf($["${QUEUESTATUS}" = "JOINEMPTY"]?noagent) [pbx_config]
+                    7. GotoIf($["${QUEUESTATUS}" = "LEAVEEMPTY"]?noagent) [pbx_config]
+                    8. Hangup()                                   [pbx_config]
+     [noagent]      9. Playback(custom/tech-busy)                 [pbx_config]
+                    10. Hangup()                                  [pbx_config]
+
+-= 1 extension (10 priorities) in 1 context. =-
+
+===== NGU CANH [ivr-hr] =====
+[ Context 'ivr-hr' created by 'pbx_config' ]
+  's' =>            1. NoOp(=== IVR phim 3: Phong Nhan su ===)    [pbx_config]
+                    2. Playback(custom/hr-hold)                   [pbx_config]
+                    3. Dial(SIP/6086,25,t)                        [pbx_config]
+                    4. GotoIf($["${DIALSTATUS}" = "ANSWER"]?done) [pbx_config]
+                    5. VoiceMail(6086@default,u)                  [pbx_config]
+     [done]         6. Hangup()                                   [pbx_config]
+
+-= 1 extension (6 priorities) in 1 context. =-
+
+===== NGU CANH [ivr-feedback] =====
+[ Context 'ivr-feedback' created by 'pbx_config' ]
+  's' =>            1. NoOp(=== IVR phim 4: Gop y cho Ban Giam doc ===) [pbx_config]
+                    2. Playback(custom/feedback-thanks)           [pbx_config]
+                    3. VoiceMail(5085@default,s)                  [pbx_config]
+                    4. Hangup()                                   [pbx_config]
+
+-= 1 extension (4 priorities) in 1 context. =-

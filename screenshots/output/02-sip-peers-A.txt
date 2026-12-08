@@ -1,0 +1,9 @@
+TITLE: 2. SỐ NỘI BỘ SIP — TỔNG ĐÀI A
+SUB: 6086 Nhân sự · 7082 Kỹ thuật · 8080 & 8088 Bán hàng · trunk toB-sip
+Name/username              Host            Dyn Nat ACL Port     Status
+6086                       (Unspecified)    D   N      5060     UNKNOWN
+7082                       (Unspecified)    D   N      5060     UNKNOWN
+8080                       (Unspecified)    D   N      5060     UNKNOWN
+8088                       (Unspecified)    D   N      5060     UNKNOWN
+toB-sip                    192.168.209.145      N      5060     OK (3 ms)
+5 sip peers [Monitored: 1 online, 4 offline Unmonitored: 0 online, 0 offline]

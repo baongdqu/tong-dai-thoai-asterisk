@@ -1,0 +1,36 @@
+TITLE: 9. PHÒNG HỌP MEETME 4084 — ĐẦY ĐỦ
+SUB: Section [rooms] bắt buộc · pin 654321 · adminpin 123456
+--- /etc/asterisk/meetme.conf ---
+; ============================================================================
+;  meetme.conf  —  TỔNG ĐÀI A  (Nhóm 08)
+;  /etc/asterisk/meetme.conf
+;
+;  Phòng họp toàn công ty: số 4084 (xx = 08)
+;     pin      = 654321   (mật khẩu để GIA NHẬP phòng)
+;     adminpin = 123456   (mật khẩu QUẢN LÝ phòng — đúng đề bài)
+;
+;  ⚠ TÊN SECTION BẮT BUỘC LÀ [rooms]
+;     Asterisk đọc bằng ast_variable_browse(cfg, "rooms") trong app_meetme.c.
+;     Nếu đặt tên khác ([conferences], [general]...) thì KHÔNG báo lỗi,
+;     nhưng phòng họp sẽ không có PIN -> ai gọi cũng vào được.
+;
+;  Lưu ý: MeetMe cần module app_meetme + Dahdi (timing source).
+;  Kiểm tra:  asterisk -rx "module show like meetme"
+;             asterisk -rx "dahdi show status"
+; ============================================================================
+
+[general]
+;audiobuffers=32
+
+[rooms]
+; Cú pháp: conf => <số phòng>[,<pin>][,<adminpin>]
+;   chỉ pin      : conf => 4084,654321
+;   pin + admin  : conf => 4084,654321,123456   <- dùng cái này
+conf => 4084,654321,123456
+
+--- Module app_meetme ---
+Module                         Description                              Use Count
+0 modules loaded
+
+--- Phòng họp đang mở ---
+No such command 'meetme list' (type 'core show help meetme list' for other possible commands)

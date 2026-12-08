@@ -1,0 +1,35 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<title>8. HỘP THƯ THOẠI — 7 HỘP THƯ</title><style>
+:root{color-scheme:dark}body{margin:0;background:#0d1014;color:#d6dee8;
+font:14px/1.6 ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+header{position:sticky;top:0;background:#161b22;padding:14px 22px;
+border-bottom:2px solid #22c55e;z-index:9}h1{margin:0 0 5px;font-size:17px}
+.sub{color:#6b7889;font-size:12.5px}.bar{position:sticky;top:0;
+background:#0f1319;padding:8px 22px;border-bottom:1px solid #1e2732;
+display:flex;gap:12px;align-items:center;font-size:12px;color:#7d8b9c}
+button{background:#1e2732;color:#d6dee8;border:1px solid #2a3644;
+border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px}
+button:hover{background:#2a3644}pre{margin:0;padding:16px 22px 30px;
+overflow-x:auto;font:13.5px/20px Consolas,"Cascadia Mono",monospace}
+.ok{color:#6edc82}.bad{color:#ff6e6e}.hd{color:#6ecdff;font-weight:600}
+.dm{color:#647080}.yl{color:#ffd060}.cd{color:#c896e6}
+footer{padding:12px 22px;color:#465260;font-size:11.5px;
+border-top:1px solid #1a2330}</style></head><body>
+<header><h1>8. HỘP THƯ THOẠI — 7 HỘP THƯ</h1><div class="sub">Mỗi phòng ban 1 hộp; hộp 5085 nhận góp ý từ bên ngoài</div></header>
+<div class="bar"><button onclick="cp()">📋 Copy toàn bộ</button><span id="st"></span></div>
+<pre id="c">Context    Mbox  User                      Zone       NewMsg
+default    general New User                                  0
+default    5085  Ban Giam doc                              0
+default    6086  Phong Nhan su                             0
+default    7081  Phong Ky thuat                            0
+default    7082  Phong Ky thuat                            0
+default    8080  Phong Ban hang                            0
+default    8086  Phong Ban hang                            0
+default    8088  Phong Ban hang                            0
+8 voicemail users configured.</pre>
+<footer>PROJECT 2 · Nhóm 08 · Asterisk 1.6.2.24</footer>
+<script>function cp(){const t=document.getElementById('c').innerText;
+navigator.clipboard.writeText(t).then(()=>{
+document.getElementById('st').textContent='✓ '+t.length+' ký tự';
+setTimeout(()=>document.getElementById('st').textContent='',2000);});}</script>
+</body></html>

@@ -281,6 +281,60 @@ trunk IAX2, CDR, file ghi âm.
 
 ## 📊 Bằng chứng thực tế
 
+### 📄 Xem mã nguồn đầy đủ
+
+Không phải ảnh cắt ngắn — **toàn bộ nội dung file**, có số dòng và syntax highlight:
+
+| Định dạng | Dùng khi nào | Xem ở đâu |
+|---|---|---|
+| **PNG siêu dài** | chèn Word, xem liền mạch | [`screenshots/source/full/`](screenshots/source/full/) |
+| **PNG chia trang** | in A4, từng trang rõ | [`screenshots/source/pages/`](screenshots/source/pages/) |
+| **HTML** | copy code, zoom vô hạn | [`screenshots/source/html/`](screenshots/source/html/) |
+| **File gốc** | dùng trực tiếp | [`configs/`](configs/) |
+
+Ví dụ `extensions.conf` — 273 dòng, chia 4 trang:
+
+```
+screenshots/source/full/01-extensions-conf.png     (5640 px, 1 ảnh)
+screenshots/source/pages/01-extensions-conf-p01.png  (dòng 1–85)
+screenshots/source/pages/01-extensions-conf-p02.png  (dòng 86–170)
+screenshots/source/pages/01-extensions-conf-p03.png  (dòng 171–255)
+screenshots/source/pages/01-extensions-conf-p04.png  (dòng 256–273)
+screenshots/source/html/01-extensions-conf.html    (copy được)
+```
+
+### 🖥️ Xem output Asterisk đầy đủ
+
+| Bộ | Số dòng | Ghi chú |
+|---|---:|---|
+| `04-dialplan-internal` | **59** | 16 extension, 56 priority — đủ cả `_11XX`, `_9X.` |
+| `05-dialplan-ivr` | **77** | cả 5 ngữ cảnh IVR |
+| `12-cdr-day-du` | **116** | 60 bản ghi CDR (chia 2 trang) |
+| `14-ket-qua-test` | **80** | đủ 44 mục PASS |
+| `18-cdr-B` | **82** | CDR tổng đài B |
+| **Tổng** | **759** | 19 bộ · PNG + HTML + TXT |
+
+Xem ở [`screenshots/output/`](screenshots/output/) — mỗi bộ có 3 dạng:
+`.png` (ảnh), `.html` (copy text), `.txt` (thuần text).
+
+### 🎬 Hai bản video
+
+| File | Thời lượng | Đặc điểm |
+|---|---|---|
+| `demo-project2.mp4` | 3:12 | Quay màn hình Windows Terminal thật, có tiếng |
+| `demo-project2-full.mp4` | 1:16 | **Render từ text — đầy đủ 100%, không bị cửa sổ che** |
+
+Bản `full` chia 19 cảnh · 41 trang, mỗi trang ≤ 26 dòng để đọc được trên video,
+có bộ đếm "cảnh 5/19 · trang 3/3" ở góc phải.
+
+### 📕 Báo cáo PDF
+
+`BaoCao_Nhom08.pdf` — **27 trang A4**, có:
+- Trang bìa + thông tin nhóm
+- **15 ảnh minh chứng nhúng trực tiếp** (không cần mở folder riêng)
+- Bảng sơ đồ số, bảng 13 chức năng, bảng 9 lỗi gặp phải
+- Code block có syntax màu
+
 ### Trunk IAX2 — thông 2 chiều
 
 ```
@@ -331,7 +385,7 @@ Và trên A nhận được:
 project-tong-dai-thoai/
 ├── configs/
 │   ├── A/                       # Tổng đài A (công ty ABC)
-│   │   ├── extensions.conf      # dialplan + IVR + conference
+│   │   ├── extensions.conf      # dialplan + IVR + conference (273 dòng)
 │   │   ├── sip.conf             # 4 máy SIP + trunk SIP dự phòng
 │   │   ├── iax.conf             # 3 máy IAX + trunk [ToB]
 │   │   ├── voicemail.conf       # 7 hộp thư
@@ -343,7 +397,28 @@ project-tong-dai-thoai/
 │       ├── iax.conf             # trunk [ToA]
 │       ├── sip.conf
 │       └── voicemail.conf
-├── sounds/custom/               # 12 file WAV lời chào tiếng Việt
+│
+├── screenshots/
+│   ├── source/                  # 📄 MÃ NGUỒN ĐẦY ĐỦ (không cắt dòng)
+│   │   ├── full/                #    11 ảnh siêu dài, toàn bộ file
+│   │   │   ├── 01-extensions-conf.png      (273 dòng, 5640 px)
+│   │   │   ├── 02-sip-conf.png
+│   │   │   └── ...
+│   │   ├── pages/               #    16 ảnh chia trang (in A4 được)
+│   │   │   ├── 01-extensions-conf-p01.png
+│   │   │   └── ...
+│   │   └── html/                #    11 file HTML (copy text được)
+│   │       └── 01-extensions-conf.html
+│   │
+│   ├── output/                  # 🖥️ OUTPUT ASTERISK ĐẦY ĐỦ
+│   │   ├── full/                #    20 ảnh (không cắt dòng nào)
+│   │   ├── pages/               #    ảnh chia trang cho output dài
+│   │   ├── html/                #    19 file HTML (copy text được)
+│   │   └── *.txt                #    output gốc dạng text
+│   │
+│   └── *.png                    #    19 ảnh minh chứng tổng hợp ban đầu
+│
+├── sounds/custom/               # 12 file WAV lời chào tiếng Việt 8kHz
 ├── scripts/
 │   ├── build_prompts.py         # sinh âm thanh bằng Google TTS
 │   ├── make_beep.py             # tạo tiếng pip 1 kHz
@@ -351,13 +426,17 @@ project-tong-dai-thoai/
 │   ├── check_pair.py            # kiểm tra A <-> B khớp nhau
 │   ├── test.sh                  # 44 mục kiểm thử trên VM
 │   └── package.py               # đóng gói bài nộp
-├── screenshots/                 # 19 ảnh minh chứng PNG
-├── README.md                    # file này
+│
+├── BaoCao_Nhom08.pdf            # 📕 BÁO CÁO 27 TRANG, 15 ảnh nhúng
+├── BaoCao_Nhom08.html           #    cùng nội dung dạng web
+├── demo-project2.mp4            # 🎬 video quay màn hình thật (3:12)
+├── demo-project2-full.mp4       # 🎬 video render từ text, ĐẦY ĐỦ (1:16)
+├── demo-audio.mp3               # 🔊 12 lời chào ghép (104s)
+│
+├── README.md
 ├── HUONG-DAN-TRIEN-KHAI.md      # hướng dẫn từng bước từ đầu
 ├── HUONG-DAN-LIEN-TONG-DAI.md   # chuyên sâu về trunk IAX2
-├── MAU-BAO-CAO.md               # khung báo cáo
-├── demo-project2.mp4            # video demo 3:12 (có tiếng)
-└── demo-audio.mp3               # 12 lời chào ghép lại (104s)
+└── MAU-BAO-CAO.md               # nguồn của báo cáo PDF
 ```
 
 ---

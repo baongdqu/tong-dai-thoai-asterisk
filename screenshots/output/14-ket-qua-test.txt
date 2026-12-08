@@ -1,0 +1,82 @@
+TITLE: 14. KẾT QUẢ KIỂM THỬ TỰ ĐỘNG — 44 MỤC
+SUB: Toàn bộ output test.sh, không cắt dòng nào
+================================================================
+  KIEM THU TONG DAI ABC — PROJECT 2  (Nhom 08)
+  08/12/2026 15:30:24
+================================================================
+
+--- 0. ASTERISK ---
+  [PASS] Asterisk dang chay
+      Asterisk 1.6.2.24 built by root @ localhost.localdomain on a i686 running Linux on 2026-12-07 01:44:29 UTC
+
+--- 1. SO NOI BO ---
+  [PASS] sip.conf: 4 may SIP (can >=4)
+  [PASS] iax.conf: 3 may IAX (can >=3)
+  [PASS] Tong 7 may noi bo
+
+--- 2. DIALPLAN (10 ngu canh) ---
+  [PASS] Context [internal]
+  [PASS] Context [outbound]
+  [PASS] Context [from-trunk-b]
+  [PASS] Context [conference]
+  [PASS] Context [ivr-main]
+  [PASS] Context [ivr-sales]
+  [PASS] Context [ivr-tech]
+  [PASS] Context [ivr-hr]
+  [PASS] Context [ivr-feedback]
+  [PASS] Context [invalid-exten]
+
+--- 3. CAC SO DAC BIET ---
+  [PASS] Extension 5085
+  [PASS] Extension 6086
+  [PASS] Extension 7081
+  [PASS] Extension 7082
+  [PASS] Extension 8080
+  [PASS] Extension 8086
+  [PASS] Extension 8088
+  [PASS] Extension 4084
+  [PASS] Extension 500
+
+--- 4. GOI RA NGOAI (bam so 9) ---
+  [PASS] Pattern _9X. trong [internal]
+  [PASS] Ngu canh [outbound] co pattern
+
+--- 5. IVR 5 PHIM ---
+  [PASS] Phim 1 trong [ivr-main]
+  [PASS] Phim 2 trong [ivr-main]
+  [PASS] Phim 3 trong [ivr-main]
+  [PASS] Phim 4 trong [ivr-main]
+  [PASS] Phim 5 trong [ivr-main]
+
+--- 6. HANG DOI ACD ---
+  [PASS] Queue sales-queue (ringall)
+  [PASS] Queue tech-queue (rrmemory)
+  [PASS] sales-queue co 3 thanh vien
+
+--- 7. HOP THU THOAI (7 hop) ---
+  [PASS] voicemail.conf: 7 hop thu (can >=7)
+  [PASS] Hop thu Giam doc 5085
+
+--- 8. PHONG HOP MEETME ---
+  [PASS] Section [rooms] dung chuan
+  [PASS] Phong 4084 co pin
+  [PASS] Co adminpin 123456
+
+--- 9. AM THANH LOI CHAO ---
+  [PASS] 12 file WAV tieng Viet (can >=12)
+
+--- 10. TRUNK LIEN TONG DAI ---
+  [PASS] Trunk [ToB] trong iax.conf
+  [PASS] Trunk co secret
+      ToB/ToA          192.168.209.145 (S)  255.255.255.255  4569 (T)      OK (4 ms)
+
+--- 11. CUOC GOI THAT (CDR) ---
+  [PASS] 56 ban ghi CDR (da co cuoc goi that)
+  [PASS] Co cuoc goi ANSWERED
+
+--- 12. GHI AM ---
+  [PASS] 5 file ghi am cuoc goi
+
+================================================================
+  KET QUA:  44 PASS  /  0 FAIL
+================================================================

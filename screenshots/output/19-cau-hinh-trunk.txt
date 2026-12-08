@@ -1,0 +1,27 @@
+TITLE: 19. CẤU HÌNH TRUNK — CẢ HAI FILE
+SUB: QUY TẮC: username phía này = tên section phía kia
+===== A: /etc/asterisk/iax.conf (section [ToB]) =====
+[ToB]
+type=friend
+host=192.168.209.145           ; IP tổng đài B — SỬA theo máy bạn
+username=ToA                  ; phải trùng tên section [ToA] bên B
+secret=123456
+context=from-trunk-b          ; cuộc gọi TỪ B vào sẽ chạy ngữ cảnh này
+trunk=yes
+qualify=yes
+requirecalltoken=no
+
+===== B: /etc/asterisk/iax.conf (section [ToA]) =====
+[ToA]
+type=friend
+host=192.168.209.144
+username=ToB                  ; phải trùng tên section [ToB] bên A
+secret=123456
+context=from-trunk-a          ; cuộc gọi TỪ A vào sẽ chạy ngữ cảnh này
+trunk=yes
+qualify=yes
+requirecalltoken=no
+
+→ A gửi username=ToA, B tìm thấy [ToA]  ✔
+→ B gửi username=ToB, A tìm thấy [ToB]  ✔
+→ type=friend: trunk chạy được CẢ 2 CHIỀU

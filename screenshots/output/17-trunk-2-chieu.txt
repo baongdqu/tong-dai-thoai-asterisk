@@ -1,0 +1,61 @@
+TITLE: 17. TRUNK IAX2 — THÔNG 2 CHIỀU
+SUB: A→B và B→A đều OK — nền tảng của liên tổng đài
+=============== TỔNG ĐÀI A — nhìn sang B ===============
+Name/Username    Host                 Mask             Port          Status
+8086             (Unspecified)   (D)  255.255.255.255  0             UNKNOWN
+5085             (Unspecified)   (D)  255.255.255.255  0             UNKNOWN
+ToB/ToA          192.168.209.145 (S)  255.255.255.255  4569 (T)      OK (4 ms)
+7081             (Unspecified)   (D)  255.255.255.255  0             UNKNOWN
+4 iax2 peers [1 online, 3 offline, 0 unmonitored]
+
+
+
+  * Name       : ToB
+  Secret       : <Set>
+  Context      : from-trunk-b
+  Parking lot  :
+  Mailbox      :
+  Dynamic      : No
+  Callnum limit: 0
+  Calltoken req: No
+  Trunk        : Yes
+  Encryption   : No
+  Callerid     : "" <>
+  Expire       : -1
+  ACL          : No
+  Addr->IP     : 192.168.209.145 Port 4569
+  Defaddr->IP  : 0.0.0.0 Port 0
+  Username     : ToA
+  Codecs       : 0xe (gsm|ulaw|alaw)
+  Codec Order  : (ulaw|alaw|gsm)
+  Status       : OK (4 ms)
+  Qualify      : every 60000ms when OK, every 10000ms when UNREACHABLE (sample smoothing Off)
+
+=============== TỔNG ĐÀI B — nhìn sang A ===============
+Name/Username    Host                 Mask             Port          Status
+0951000008       (Unspecified)   (D)  255.255.255.255  0             UNKNOWN
+ToA/ToB          192.168.209.144 (S)  255.255.255.255  4569 (T)      OK (7 ms)
+2 iax2 peers [1 online, 1 offline, 0 unmonitored]
+
+
+
+  * Name       : ToA
+  Secret       : <Set>
+  Context      : from-trunk-a
+  Parking lot  :
+  Mailbox      :
+  Dynamic      : No
+  Callnum limit: 0
+  Calltoken req: No
+  Trunk        : Yes
+  Encryption   : No
+  Callerid     : "" <>
+  Expire       : -1
+  ACL          : No
+  Addr->IP     : 192.168.209.144 Port 4569
+  Defaddr->IP  : 0.0.0.0 Port 0
+  Username     : ToB
+  Codecs       : 0xe (gsm|ulaw|alaw)
+  Codec Order  : (ulaw|alaw|gsm)
+  Status       : OK (7 ms)
+  Qualify      : every 60000ms when OK, every 10000ms when UNREACHABLE (sample smoothing Off)

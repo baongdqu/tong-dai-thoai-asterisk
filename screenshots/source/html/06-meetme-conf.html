@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>TỔNG ĐÀI A — meetme.conf — meetme.conf</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0d1014; color:#d6dee8;
+         font:14px/1.55 ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+  header { position:sticky; top:0; background:#161b22; padding:14px 22px;
+            border-bottom:2px solid #22c55e; z-index:9; }
+  h1 { margin:0 0 4px; font-size:17px; font-weight:600; }
+  .sub { color:#5a6674; font-size:12.5px; }
+  .meta { color:#8cc8ff; font-size:12.5px; margin-top:4px; }
+  .bar { position:sticky; top:0; background:#0f1319; padding:8px 22px;
+          border-bottom:1px solid #1e2732; display:flex; gap:14px;
+          align-items:center; font-size:12px; color:#7d8b9c; }
+  button { background:#1e2732; color:#d6dee8; border:1px solid #2a3644;
+            border-radius:6px; padding:5px 12px; cursor:pointer; font-size:12px; }
+  button:hover { background:#2a3644; }
+  pre { margin:0; padding:16px 22px 30px; overflow-x:auto;
+         font:13.5px/20px Consolas,"Cascadia Mono",monospace; }
+  .ln { display:flex; }
+  .ln:hover { background:#161b22; }
+  .n { flex:0 0 62px; text-align:right; padding-right:16px;
+        color:#465260; user-select:none; }
+  .c { white-space:pre; }
+  .s { color:#ffcb6b; font-weight:600; }
+  .k { color:#66bbff; }
+  .v { color:#cc99cc; }
+  .m { color:#6a9955; font-style:italic; }
+  .d { color:#5a6674; }
+  footer { padding:12px 22px; color:#465260; font-size:11.5px;
+            border-top:1px solid #1a2330; }
+</style></head><body>
+<header>
+  <h1>TỔNG ĐÀI A — meetme.conf</h1>
+  <div class="sub">Phòng họp 4084 — section [rooms], pin 654321, adminpin 123456</div>
+  <div class="meta">meetme.conf &middot; 26 dòng &middot; toàn bộ, không cắt</div>
+</header>
+<div class="bar">
+  <button onclick="copyAll()">📋 Copy toàn bộ</button>
+  <button onclick="document.body.classList.toggle('light')">🌓 Đổi nền</button>
+  <span id="status"></span>
+</div>
+<pre id="code"><div class="ln"><span class="n">1</span><span class="c"><span class="m">; ============================================================================</span></span></div>
+<div class="ln"><span class="n">2</span><span class="c"><span class="m">;  meetme.conf  —  TỔNG ĐÀI A  (Nhóm 08)</span></span></div>
+<div class="ln"><span class="n">3</span><span class="c"><span class="m">;  /etc/asterisk/meetme.conf</span></span></div>
+<div class="ln"><span class="n">4</span><span class="c"><span class="m">;</span></span></div>
+<div class="ln"><span class="n">5</span><span class="c"><span class="m">;  Phòng họp toàn công ty: số 4084 (xx = 08)</span></span></div>
+<div class="ln"><span class="n">6</span><span class="c"><span class="m">;     pin      = 654321   (mật khẩu để GIA NHẬP phòng)</span></span></div>
+<div class="ln"><span class="n">7</span><span class="c"><span class="m">;     adminpin = 123456   (mật khẩu QUẢN LÝ phòng — đúng đề bài)</span></span></div>
+<div class="ln"><span class="n">8</span><span class="c"><span class="m">;</span></span></div>
+<div class="ln"><span class="n">9</span><span class="c"><span class="m">;  ⚠ TÊN SECTION BẮT BUỘC LÀ [rooms]</span></span></div>
+<div class="ln"><span class="n">10</span><span class="c"><span class="m">;     Asterisk đọc bằng ast_variable_browse(cfg, "rooms") trong app_meetme.c.</span></span></div>
+<div class="ln"><span class="n">11</span><span class="c"><span class="m">;     Nếu đặt tên khác ([conferences], [general]...) thì KHÔNG báo lỗi,</span></span></div>
+<div class="ln"><span class="n">12</span><span class="c"><span class="m">;     nhưng phòng họp sẽ không có PIN -&gt; ai gọi cũng vào được.</span></span></div>
+<div class="ln"><span class="n">13</span><span class="c"><span class="m">;</span></span></div>
+<div class="ln"><span class="n">14</span><span class="c"><span class="m">;  Lưu ý: MeetMe cần module app_meetme + Dahdi (timing source).</span></span></div>
+<div class="ln"><span class="n">15</span><span class="c"><span class="m">;  Kiểm tra:  asterisk -rx "module show like meetme"</span></span></div>
+<div class="ln"><span class="n">16</span><span class="c"><span class="m">;             asterisk -rx "dahdi show status"</span></span></div>
+<div class="ln"><span class="n">17</span><span class="c"><span class="m">; ============================================================================</span></span></div>
+<div class="ln"><span class="n">18</span><span class="c"> </span></div>
+<div class="ln"><span class="n">19</span><span class="c"><span class="s">[general]</span></span></div>
+<div class="ln"><span class="n">20</span><span class="c"><span class="m">;audiobuffers=32</span></span></div>
+<div class="ln"><span class="n">21</span><span class="c"> </span></div>
+<div class="ln"><span class="n">22</span><span class="c"><span class="s">[rooms]</span></span></div>
+<div class="ln"><span class="n">23</span><span class="c"><span class="m">; Cú pháp: conf =&gt; &lt;số phòng&gt;[,&lt;pin&gt;][,&lt;adminpin&gt;]</span></span></div>
+<div class="ln"><span class="n">24</span><span class="c"><span class="m">;   chỉ pin      : conf =&gt; 4084,654321</span></span></div>
+<div class="ln"><span class="n">25</span><span class="c"><span class="m">;   pin + admin  : conf =&gt; 4084,654321,123456   &lt;- dùng cái này</span></span></div>
+<div class="ln"><span class="n">26</span><span class="c"><span class="k">conf</span><span class="v"> </span><span class="d">=&gt;</span><span class="v"> </span><span class="v">4084,654321,123456</span></span></div></pre>
+<footer>PROJECT 2 · Nhóm 08 · Asterisk 1.6.2.24</footer>
+<script>
+function copyAll(){
+  const t = document.getElementById('code').innerText.replace(/^\s*\d+\s?/gm,'');
+  navigator.clipboard.writeText(t).then(()=>{
+    document.getElementById('status').textContent = '✓ Đã copy ' + t.length + ' ký tự';
+    setTimeout(()=>document.getElementById('status').textContent='', 2500);
+  });
+}
+</script></body></html>

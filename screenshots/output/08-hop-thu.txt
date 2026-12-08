@@ -1,0 +1,12 @@
+TITLE: 8. HỘP THƯ THOẠI — 7 HỘP THƯ
+SUB: Mỗi phòng ban 1 hộp; hộp 5085 nhận góp ý từ bên ngoài
+Context    Mbox  User                      Zone       NewMsg
+default    general New User                                  0
+default    5085  Ban Giam doc                              0
+default    6086  Phong Nhan su                             0
+default    7081  Phong Ky thuat                            0
+default    7082  Phong Ky thuat                            0
+default    8080  Phong Ban hang                            0
+default    8086  Phong Ban hang                            0
+default    8088  Phong Ban hang                            0
+8 voicemail users configured.

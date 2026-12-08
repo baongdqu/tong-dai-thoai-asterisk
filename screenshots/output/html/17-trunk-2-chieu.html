@@ -1,0 +1,84 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<title>17. TRUNK IAX2 — THÔNG 2 CHIỀU</title><style>
+:root{color-scheme:dark}body{margin:0;background:#0d1014;color:#d6dee8;
+font:14px/1.6 ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+header{position:sticky;top:0;background:#161b22;padding:14px 22px;
+border-bottom:2px solid #22c55e;z-index:9}h1{margin:0 0 5px;font-size:17px}
+.sub{color:#6b7889;font-size:12.5px}.bar{position:sticky;top:0;
+background:#0f1319;padding:8px 22px;border-bottom:1px solid #1e2732;
+display:flex;gap:12px;align-items:center;font-size:12px;color:#7d8b9c}
+button{background:#1e2732;color:#d6dee8;border:1px solid #2a3644;
+border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px}
+button:hover{background:#2a3644}pre{margin:0;padding:16px 22px 30px;
+overflow-x:auto;font:13.5px/20px Consolas,"Cascadia Mono",monospace}
+.ok{color:#6edc82}.bad{color:#ff6e6e}.hd{color:#6ecdff;font-weight:600}
+.dm{color:#647080}.yl{color:#ffd060}.cd{color:#c896e6}
+footer{padding:12px 22px;color:#465260;font-size:11.5px;
+border-top:1px solid #1a2330}</style></head><body>
+<header><h1>17. TRUNK IAX2 — THÔNG 2 CHIỀU</h1><div class="sub">A→B và B→A đều OK — nền tảng của liên tổng đài</div></header>
+<div class="bar"><button onclick="cp()">📋 Copy toàn bộ</button><span id="st"></span></div>
+<pre id="c"><span class="hd">=============== TỔNG ĐÀI A — nhìn sang B ===============</span>
+Name/Username    Host                 Mask             Port          Status
+8086             (Unspecified)   (D)  255.255.255.255  0             UNKNOWN
+5085             (Unspecified)   (D)  255.255.255.255  0             UNKNOWN
+ToB/ToA          192.168.209.145 (S)  255.255.255.255  4569 (T)      OK (4 ms)
+7081             (Unspecified)   (D)  255.255.255.255  0             UNKNOWN
+4 iax2 peers [1 online, 3 offline, 0 unmonitored]
+ 
+ 
+ 
+  * Name       : ToB
+  Secret       : &lt;Set&gt;
+  Context      : from-trunk-b
+  Parking lot  :
+  Mailbox      :
+  Dynamic      : No
+  Callnum limit: 0
+  Calltoken req: No
+  Trunk        : Yes
+  Encryption   : No
+  Callerid     : "" &lt;&gt;
+  Expire       : -1
+  ACL          : No
+  Addr-&gt;IP     : 192.168.209.145 Port 4569
+  Defaddr-&gt;IP  : 0.0.0.0 Port 0
+  Username     : ToA
+  Codecs       : 0xe (gsm|ulaw|alaw)
+  Codec Order  : (ulaw|alaw|gsm)
+  Status       : OK (4 ms)
+  Qualify      : every 60000ms when OK, every 10000ms when UNREACHABLE (sample smoothing Off)
+ 
+<span class="hd">=============== TỔNG ĐÀI B — nhìn sang A ===============</span>
+Name/Username    Host                 Mask             Port          Status
+0951000008       (Unspecified)   (D)  255.255.255.255  0             UNKNOWN
+ToA/ToB          192.168.209.144 (S)  255.255.255.255  4569 (T)      OK (7 ms)
+2 iax2 peers [1 online, 1 offline, 0 unmonitored]
+ 
+ 
+ 
+  * Name       : ToA
+  Secret       : &lt;Set&gt;
+  Context      : from-trunk-a
+  Parking lot  :
+  Mailbox      :
+  Dynamic      : No
+  Callnum limit: 0
+  Calltoken req: No
+  Trunk        : Yes
+  Encryption   : No
+  Callerid     : "" &lt;&gt;
+  Expire       : -1
+  ACL          : No
+  Addr-&gt;IP     : 192.168.209.144 Port 4569
+  Defaddr-&gt;IP  : 0.0.0.0 Port 0
+  Username     : ToB
+  Codecs       : 0xe (gsm|ulaw|alaw)
+  Codec Order  : (ulaw|alaw|gsm)
+  Status       : OK (7 ms)
+  Qualify      : every 60000ms when OK, every 10000ms when UNREACHABLE (sample smoothing Off)</pre>
+<footer>PROJECT 2 · Nhóm 08 · Asterisk 1.6.2.24</footer>
+<script>function cp(){const t=document.getElementById('c').innerText;
+navigator.clipboard.writeText(t).then(()=>{
+document.getElementById('st').textContent='✓ '+t.length+' ký tự';
+setTimeout(()=>document.getElementById('st').textContent='',2000);});}</script>
+</body></html>

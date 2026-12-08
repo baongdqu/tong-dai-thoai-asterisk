@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>TỔNG ĐÀI B — iax.conf — iax.conf</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0d1014; color:#d6dee8;
+         font:14px/1.55 ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+  header { position:sticky; top:0; background:#161b22; padding:14px 22px;
+            border-bottom:2px solid #22c55e; z-index:9; }
+  h1 { margin:0 0 4px; font-size:17px; font-weight:600; }
+  .sub { color:#5a6674; font-size:12.5px; }
+  .meta { color:#8cc8ff; font-size:12.5px; margin-top:4px; }
+  .bar { position:sticky; top:0; background:#0f1319; padding:8px 22px;
+          border-bottom:1px solid #1e2732; display:flex; gap:14px;
+          align-items:center; font-size:12px; color:#7d8b9c; }
+  button { background:#1e2732; color:#d6dee8; border:1px solid #2a3644;
+            border-radius:6px; padding:5px 12px; cursor:pointer; font-size:12px; }
+  button:hover { background:#2a3644; }
+  pre { margin:0; padding:16px 22px 30px; overflow-x:auto;
+         font:13.5px/20px Consolas,"Cascadia Mono",monospace; }
+  .ln { display:flex; }
+  .ln:hover { background:#161b22; }
+  .n { flex:0 0 62px; text-align:right; padding-right:16px;
+        color:#465260; user-select:none; }
+  .c { white-space:pre; }
+  .s { color:#ffcb6b; font-weight:600; }
+  .k { color:#66bbff; }
+  .v { color:#cc99cc; }
+  .m { color:#6a9955; font-style:italic; }
+  .d { color:#5a6674; }
+  footer { padding:12px 22px; color:#465260; font-size:11.5px;
+            border-top:1px solid #1a2330; }
+</style></head><body>
+<header>
+  <h1>TỔNG ĐÀI B — iax.conf</h1>
+  <div class="sub">Máy khách 0951000008 + trunk [ToA] nối về tổng đài A</div>
+  <div class="meta">iax.conf &middot; 39 dòng &middot; toàn bộ, không cắt</div>
+</header>
+<div class="bar">
+  <button onclick="copyAll()">📋 Copy toàn bộ</button>
+  <button onclick="document.body.classList.toggle('light')">🌓 Đổi nền</button>
+  <span id="status"></span>
+</div>
+<pre id="code"><div class="ln"><span class="n">1</span><span class="c"><span class="m">; ============================================================================</span></span></div>
+<div class="ln"><span class="n">2</span><span class="c"><span class="m">;  iax.conf  —  TỔNG ĐÀI B   (/etc/asterisk/iax.conf)</span></span></div>
+<div class="ln"><span class="n">3</span><span class="c"><span class="m">;</span></span></div>
+<div class="ln"><span class="n">4</span><span class="c"><span class="m">;  Trunk đối ứng với A. Xem giải thích quy tắc xác thực trong configs/A/iax.conf</span></span></div>
+<div class="ln"><span class="n">5</span><span class="c"><span class="m">;     A: [ToB] username=ToA</span></span></div>
+<div class="ln"><span class="n">6</span><span class="c"><span class="m">;     B: [ToA] username=ToB</span></span></div>
+<div class="ln"><span class="n">7</span><span class="c"><span class="m">; ============================================================================</span></span></div>
+<div class="ln"><span class="n">8</span><span class="c"> </span></div>
+<div class="ln"><span class="n">9</span><span class="c"><span class="s">[general]</span></span></div>
+<div class="ln"><span class="n">10</span><span class="c"><span class="k">bindport</span><span class="d">=</span><span class="v">4569</span></span></div>
+<div class="ln"><span class="n">11</span><span class="c"><span class="k">bindaddr</span><span class="d">=</span><span class="v">0.0.0.0</span></span></div>
+<div class="ln"><span class="n">12</span><span class="c"><span class="k">language</span><span class="d">=</span><span class="v">vi</span></span></div>
+<div class="ln"><span class="n">13</span><span class="c"><span class="k">delayreject</span><span class="d">=</span><span class="v">yes</span></span></div>
+<div class="ln"><span class="n">14</span><span class="c"><span class="k">requirecalltoken</span><span class="d">=</span><span class="v">no</span></span></div>
+<div class="ln"><span class="n">15</span><span class="c"><span class="k">disallow</span><span class="d">=</span><span class="v">all</span></span></div>
+<div class="ln"><span class="n">16</span><span class="c"><span class="k">allow</span><span class="d">=</span><span class="v">ulaw</span></span></div>
+<div class="ln"><span class="n">17</span><span class="c"><span class="k">allow</span><span class="d">=</span><span class="v">alaw</span></span></div>
+<div class="ln"><span class="n">18</span><span class="c"><span class="k">allow</span><span class="d">=</span><span class="v">gsm</span></span></div>
+<div class="ln"><span class="n">19</span><span class="c"> </span></div>
+<div class="ln"><span class="n">20</span><span class="c"><span class="m">; ---- Máy "bên ngoài" 0951000008 (điện thoại khách hàng) ----</span></span></div>
+<div class="ln"><span class="n">21</span><span class="c"><span class="s">[0951000008]</span></span></div>
+<div class="ln"><span class="n">22</span><span class="c"><span class="k">type</span><span class="d">=</span><span class="v">friend</span></span></div>
+<div class="ln"><span class="n">23</span><span class="c"><span class="k">host</span><span class="d">=</span><span class="v">dynamic</span></span></div>
+<div class="ln"><span class="n">24</span><span class="c"><span class="k">context</span><span class="d">=</span><span class="v">internal-b</span></span></div>
+<div class="ln"><span class="n">25</span><span class="c"><span class="k">secret</span><span class="d">=</span><span class="v">khachhang</span></span></div>
+<div class="ln"><span class="n">26</span><span class="c"><span class="k">callerid</span><span class="d">=</span><span class="v">"Khach hang" &lt;0951000008&gt;</span></span></div>
+<div class="ln"><span class="n">27</span><span class="c"><span class="k">mailbox</span><span class="d">=</span><span class="v">0951000008@default</span></span></div>
+<div class="ln"><span class="n">28</span><span class="c"><span class="k">qualify</span><span class="d">=</span><span class="v">yes</span></span></div>
+<div class="ln"><span class="n">29</span><span class="c"> </span></div>
+<div class="ln"><span class="n">30</span><span class="c"><span class="m">; ---- TRUNK NỐI SANG TỔNG ĐÀI A ----</span></span></div>
+<div class="ln"><span class="n">31</span><span class="c"><span class="s">[ToA]</span></span></div>
+<div class="ln"><span class="n">32</span><span class="c"><span class="k">type</span><span class="d">=</span><span class="v">friend</span></span></div>
+<div class="ln"><span class="n">33</span><span class="c"><span class="k">host</span><span class="d">=</span><span class="v">192.168.209.144</span></span></div>
+<div class="ln"><span class="n">34</span><span class="c"><span class="k">username</span><span class="d">=</span><span class="v">ToB                  </span><span class="m">; phải trùng tên section [ToB] bên A</span></span></div>
+<div class="ln"><span class="n">35</span><span class="c"><span class="k">secret</span><span class="d">=</span><span class="v">123456</span></span></div>
+<div class="ln"><span class="n">36</span><span class="c"><span class="k">context</span><span class="d">=</span><span class="v">from-trunk-a          </span><span class="m">; cuộc gọi TỪ A vào sẽ chạy ngữ cảnh này</span></span></div>
+<div class="ln"><span class="n">37</span><span class="c"><span class="k">trunk</span><span class="d">=</span><span class="v">yes</span></span></div>
+<div class="ln"><span class="n">38</span><span class="c"><span class="k">qualify</span><span class="d">=</span><span class="v">yes</span></span></div>
+<div class="ln"><span class="n">39</span><span class="c"><span class="k">requirecalltoken</span><span class="d">=</span><span class="v">no</span></span></div></pre>
+<footer>PROJECT 2 · Nhóm 08 · Asterisk 1.6.2.24</footer>
+<script>
+function copyAll(){
+  const t = document.getElementById('code').innerText.replace(/^\s*\d+\s?/gm,'');
+  navigator.clipboard.writeText(t).then(()=>{
+    document.getElementById('status').textContent = '✓ Đã copy ' + t.length + ' ký tự';
+    setTimeout(()=>document.getElementById('status').textContent='', 2500);
+  });
+}
+</script></body></html>

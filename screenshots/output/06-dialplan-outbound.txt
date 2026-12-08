@@ -1,0 +1,40 @@
+TITLE: 6. GỌI RA NGOÀI · NHẬN TỪ TRUNK · PHÒNG HỌP
+SUB: [outbound] pattern _X. · [from-trunk-b] · [conference] · [invalid-exten]
+===== [outbound] =====
+[ Context 'outbound' created by 'pbx_config' ]
+  '_X.' =>          1. NoOp(=== Outbound: ${EXTEN} qua ${TRUNK} ===) [pbx_config]
+                    2. Set(CALLERID(num)=${PUBLIC_NUM})           [pbx_config]
+                    3. Dial(${TRUNK}/${EXTEN},60,t)               [pbx_config]
+                    4. GotoIf($["${DIALSTATUS}" = "ANSWER"]?done) [pbx_config]
+                    5. Playback(ss-noservice)                     [pbx_config]
+                    6. Congestion()                               [pbx_config]
+     [done]         7. Hangup()                                   [pbx_config]
+
+-= 1 extension (7 priorities) in 1 context. =-
+
+===== [from-trunk-b] =====
+[ Context 'from-trunk-b' created by 'pbx_config' ]
+  '0952014308' =>   1. NoOp(=== Cuoc goi tu ngoai vao so public 0952014308 ===) [pbx_config]
+                    2. Goto(ivr-main,s,1)                         [pbx_config]
+  's' =>            1. Goto(ivr-main,s,1)                         [pbx_config]
+  '_X.' =>          1. Goto(ivr-main,s,1)                         [pbx_config]
+
+-= 3 extensions (4 priorities) in 1 context. =-
+
+===== [conference] =====
+[ Context 'conference' created by 'pbx_config' ]
+  '4084' =>         1. Answer()                                   [pbx_config]
+                    2. Wait(1)                                    [pbx_config]
+                    3. Playback(custom/conf-welcome)              [pbx_config]
+                    4. MeetMe(${CONF_NUM})                        [pbx_config]
+                    5. Hangup()                                   [pbx_config]
+
+-= 1 extension (5 priorities) in 1 context. =-
+
+===== [invalid-exten] =====
+[ Context 'invalid-exten' created by 'pbx_config' ]
+  's' =>            1. NoOp(=== So ${EXTEN} khong ton tai ===)    [pbx_config]
+                    2. Playback(ss-noservice)                     [pbx_config]
+                    3. Congestion()                               [pbx_config]
+
+-= 1 extension (3 priorities) in 1 context. =-

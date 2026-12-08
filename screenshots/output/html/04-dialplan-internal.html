@@ -1,0 +1,84 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<title>4. DIALPLAN — TOÀN BỘ [internal]</title><style>
+:root{color-scheme:dark}body{margin:0;background:#0d1014;color:#d6dee8;
+font:14px/1.6 ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+header{position:sticky;top:0;background:#161b22;padding:14px 22px;
+border-bottom:2px solid #22c55e;z-index:9}h1{margin:0 0 5px;font-size:17px}
+.sub{color:#6b7889;font-size:12.5px}.bar{position:sticky;top:0;
+background:#0f1319;padding:8px 22px;border-bottom:1px solid #1e2732;
+display:flex;gap:12px;align-items:center;font-size:12px;color:#7d8b9c}
+button{background:#1e2732;color:#d6dee8;border:1px solid #2a3644;
+border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px}
+button:hover{background:#2a3644}pre{margin:0;padding:16px 22px 30px;
+overflow-x:auto;font:13.5px/20px Consolas,"Cascadia Mono",monospace}
+.ok{color:#6edc82}.bad{color:#ff6e6e}.hd{color:#6ecdff;font-weight:600}
+.dm{color:#647080}.yl{color:#ffd060}.cd{color:#c896e6}
+footer{padding:12px 22px;color:#465260;font-size:11.5px;
+border-top:1px solid #1a2330}</style></head><body>
+<header><h1>4. DIALPLAN — TOÀN BỘ [internal]</h1><div class="sub">16 extension, 56 priority — không cắt dòng nào</div></header>
+<div class="bar"><button onclick="cp()">📋 Copy toàn bộ</button><span id="st"></span></div>
+<pre id="c">[ Context 'internal' created by 'pbx_config' ]
+  '*97' =&gt;          1. VoiceMailMain(${CALLERID(num)}@default)    [pbx_config]
+  '*98' =&gt;          1. VoiceMailMain()                            [pbx_config]
+  '4084' =&gt;         1. NoOp(=== Phong hop toan cong ty 4084 ===)  [pbx_config]
+                    2. Goto(conference,4084,1)                    [pbx_config]
+  '500' =&gt;          1. NoOp(=== Nghe thu thoai hop thu Giam doc ===) [pbx_config]
+                    2. Answer()                                   [pbx_config]
+                    3. VoiceMailMain(5085@default)                [pbx_config]
+                    4. Hangup()                                   [pbx_config]
+  '5085' =&gt;         1. NoOp(=== Goi noi bo: Phong Giam doc 5085 (IAX) ===) [pbx_config]
+                    2. MixMonitor(gd-${STRFTIME(${EPOCH},,%Y%m%d-%H%M%S)}-${CALLERID(num)}.wav) [pbx_config]
+                    3. Dial(IAX2/5085,20,t)                       [pbx_config]
+                    4. GotoIf($["${DIALSTATUS}" = "ANSWER"]?done) [pbx_config]
+                    5. VoiceMail(5085@default,u)                  [pbx_config]
+     [done]         6. Hangup()                                   [pbx_config]
+  '6086' =&gt;         1. NoOp(=== Goi noi bo: Phong Nhan su 6086 (SIP) ===) [pbx_config]
+                    2. Dial(SIP/6086,20,t)                        [pbx_config]
+                    3. GotoIf($["${DIALSTATUS}" = "ANSWER"]?done) [pbx_config]
+                    4. VoiceMail(6086@default,u)                  [pbx_config]
+     [done]         5. Hangup()                                   [pbx_config]
+  '7081' =&gt;         1. NoOp(=== Goi noi bo: Phong Ky thuat 7081 (IAX) ===) [pbx_config]
+                    2. Dial(IAX2/7081,20,t)                       [pbx_config]
+                    3. GotoIf($["${DIALSTATUS}" = "ANSWER"]?done) [pbx_config]
+                    4. VoiceMail(7081@default,u)                  [pbx_config]
+     [done]         5. Hangup()                                   [pbx_config]
+  '7082' =&gt;         1. NoOp(=== Goi noi bo: Phong Ky thuat 7082 (SIP) ===) [pbx_config]
+                    2. Dial(SIP/7082,20,t)                        [pbx_config]
+                    3. GotoIf($["${DIALSTATUS}" = "ANSWER"]?done) [pbx_config]
+                    4. VoiceMail(7082@default,u)                  [pbx_config]
+     [done]         5. Hangup()                                   [pbx_config]
+  '8080' =&gt;         1. NoOp(=== Goi noi bo: Phong Ban hang 8080 (SIP) ===) [pbx_config]
+                    2. Dial(SIP/8080,20,t)                        [pbx_config]
+                    3. GotoIf($["${DIALSTATUS}" = "ANSWER"]?done) [pbx_config]
+                    4. VoiceMail(8080@default,u)                  [pbx_config]
+     [done]         5. Hangup()                                   [pbx_config]
+  '8086' =&gt;         1. NoOp(=== Goi noi bo: Phong Ban hang 8086 (IAX) ===) [pbx_config]
+                    2. Dial(IAX2/8086,20,t)                       [pbx_config]
+                    3. GotoIf($["${DIALSTATUS}" = "ANSWER"]?done) [pbx_config]
+                    4. VoiceMail(8086@default,u)                  [pbx_config]
+     [done]         5. Hangup()                                   [pbx_config]
+  '8088' =&gt;         1. NoOp(=== Goi noi bo: Phong Ban hang 8088 (SIP) ===) [pbx_config]
+                    2. Dial(SIP/8088,20,t)                        [pbx_config]
+                    3. GotoIf($["${DIALSTATUS}" = "ANSWER"]?done) [pbx_config]
+                    4. VoiceMail(8088@default,u)                  [pbx_config]
+     [done]         5. Hangup()                                   [pbx_config]
+  '_11XX' =&gt;        1. NoOp(=== Lien tong dai: ${EXTEN} -&gt; PBX B ===) [pbx_config]
+                    2. Set(CALLERID(num)=${PUBLIC_NUM})           [pbx_config]
+                    3. Dial(${TRUNK}/${EXTEN},60,t)               [pbx_config]
+                    4. GotoIf($["${DIALSTATUS}" = "ANSWER"]?done) [pbx_config]
+                    5. Playback(ss-noservice)                     [pbx_config]
+     [done]         6. Hangup()                                   [pbx_config]
+  '_9X.' =&gt;         1. NoOp(=== Goi ra ngoai: 9${EXTEN} -&gt; ${EXTEN:1} ===) [pbx_config]
+                    2. Set(CALLERID(num)=${PUBLIC_NUM})           [pbx_config]
+                    3. Goto(outbound,${EXTEN:1},1)                [pbx_config]
+  '_XXX' =&gt;         1. Goto(invalid-exten,s,1)                    [pbx_config]
+  '_XX' =&gt;          1. Goto(invalid-exten,s,1)                    [pbx_config]
+  '_X' =&gt;           1. Goto(invalid-exten,s,1)                    [pbx_config]
+ 
+-= 16 extensions (56 priorities) in 1 context. =-</pre>
+<footer>PROJECT 2 · Nhóm 08 · Asterisk 1.6.2.24</footer>
+<script>function cp(){const t=document.getElementById('c').innerText;
+navigator.clipboard.writeText(t).then(()=>{
+document.getElementById('st').textContent='✓ '+t.length+' ký tự';
+setTimeout(()=>document.getElementById('st').textContent='',2000);});}</script>
+</body></html>

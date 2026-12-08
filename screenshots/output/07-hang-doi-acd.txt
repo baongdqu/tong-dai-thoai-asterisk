@@ -1,0 +1,14 @@
+TITLE: 7. HÀNG ĐỢI ACD — ĐẦY ĐỦ
+SUB: sales-queue ringall (8080/8086/8088) · tech-queue rrmemory (7081/7082)
+tech-queue has 0 calls (max 10) in 'rrmemory' strategy (0s holdtime, 0s talktime), W:0, C:0, A:0, SL:0.0% within 0s
+   Members:
+      IAX2/7081 (Invalid) has taken no calls yet
+      SIP/7082 (Invalid) has taken no calls yet
+   No Callers
+
+sales-queue has 0 calls (max 10) in 'ringall' strategy (0s holdtime, 0s talktime), W:0, C:0, A:0, SL:0.0% within 0s
+   Members:
+      SIP/8088 (Invalid) has taken no calls yet
+      IAX2/8086 (Invalid) has taken no calls yet
+      SIP/8080 (Invalid) has taken no calls yet
+   No Callers

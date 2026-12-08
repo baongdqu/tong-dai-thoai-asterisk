@@ -1,0 +1,54 @@
+TITLE: 16. DIALPLAN — TỔNG ĐÀI B
+SUB: [internal-b] · [from-trunk-a] nhận từ A · [outbound-b] đẩy về A
+===== NGU CANH [internal-b] =====
+[ Context 'internal-b' created by 'pbx_config' ]
+  '0951000008' =>   1. NoOp(=== So dien thoai ben ngoai 0951000008 ===) [pbx_config]
+                    2. Answer()                                   [pbx_config]
+                    3. Playback(demo-congrats)                    [pbx_config]
+                    4. Playback(vm-goodbye)                       [pbx_config]
+                    5. Hangup()                                   [pbx_config]
+  '0952014308' =>   1. NoOp(=== Goi vao so public cua ABC ===)    [pbx_config]
+                    2. Set(CALLERID(num)=0951000008)              [pbx_config]
+                    3. Goto(outbound-b,0952014308,1)              [pbx_config]
+  '1101' =>         1. NoOp(=== Chi nhanh 1101 ===)               [pbx_config]
+                    2. Answer()                                   [pbx_config]
+                    3. Playback(demo-instruct)                    [pbx_config]
+                    4. Hangup()                                   [pbx_config]
+  '1102' =>         1. NoOp(=== Chi nhanh 1102 ===)               [pbx_config]
+                    2. Answer()                                   [pbx_config]
+                    3. Playback(demo-echotest)                    [pbx_config]
+                    4. Hangup()                                   [pbx_config]
+
+-= 4 extensions (16 priorities) in 1 context. =-
+
+===== NGU CANH [from-trunk-a] =====
+[ Context 'from-trunk-a' created by 'pbx_config' ]
+  '0951000008' =>   1. NoOp(=== TU TONG DAI A DEN: 0951000008 ===) [pbx_config]
+                    2. Answer()                                   [pbx_config]
+                    3. Playback(demo-congrats)                    [pbx_config]
+                    4. Playback(vm-goodbye)                       [pbx_config]
+                    5. Hangup()                                   [pbx_config]
+  '_11XX' =>        1. NoOp(=== TU A DEN: may chi nhanh ${EXTEN} ===) [pbx_config]
+                    2. Answer()                                   [pbx_config]
+                    3. Playback(demo-instruct)                    [pbx_config]
+                    4. Hangup()                                   [pbx_config]
+  '_X.' =>          1. NoOp(=== TU A DEN so ${EXTEN} (khong ton tai) ===) [pbx_config]
+                    2. Playback(ss-noservice)                     [pbx_config]
+                    3. Hangup()                                   [pbx_config]
+
+-= 3 extensions (12 priorities) in 1 context. =-
+
+===== NGU CANH [outbound-b] =====
+[ Context 'outbound-b' created by 'pbx_config' ]
+  '0952014308' =>   1. NoOp(=== Route: 0952014308 -> Tong dai A ===) [pbx_config]
+                    2. Set(CALLERID(num)=0951000008)              [pbx_config]
+                    3. Dial(${TRUNK_TO_A}/0952014308,60,t)        [pbx_config]
+                    4. GotoIf($["${DIALSTATUS}" = "ANSWER"]?done) [pbx_config]
+                    5. Playback(ss-noservice)                     [pbx_config]
+     [done]         6. Hangup()                                   [pbx_config]
+  '_09XXXXXXXX' =>  1. NoOp(=== Route: ${EXTEN} -> Tong dai A ===) [pbx_config]
+                    2. Set(CALLERID(num)=0951000008)              [pbx_config]
+                    3. Dial(${TRUNK_TO_A}/${EXTEN},60,t)          [pbx_config]
+                    4. Hangup()                                   [pbx_config]
+
+-= 2 extensions (10 priorities) in 1 context. =-

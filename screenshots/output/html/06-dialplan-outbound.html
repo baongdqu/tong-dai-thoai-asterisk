@@ -1,0 +1,63 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<title>6. GỌI RA NGOÀI · NHẬN TỪ TRUNK · PHÒNG HỌP</title><style>
+:root{color-scheme:dark}body{margin:0;background:#0d1014;color:#d6dee8;
+font:14px/1.6 ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+header{position:sticky;top:0;background:#161b22;padding:14px 22px;
+border-bottom:2px solid #22c55e;z-index:9}h1{margin:0 0 5px;font-size:17px}
+.sub{color:#6b7889;font-size:12.5px}.bar{position:sticky;top:0;
+background:#0f1319;padding:8px 22px;border-bottom:1px solid #1e2732;
+display:flex;gap:12px;align-items:center;font-size:12px;color:#7d8b9c}
+button{background:#1e2732;color:#d6dee8;border:1px solid #2a3644;
+border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px}
+button:hover{background:#2a3644}pre{margin:0;padding:16px 22px 30px;
+overflow-x:auto;font:13.5px/20px Consolas,"Cascadia Mono",monospace}
+.ok{color:#6edc82}.bad{color:#ff6e6e}.hd{color:#6ecdff;font-weight:600}
+.dm{color:#647080}.yl{color:#ffd060}.cd{color:#c896e6}
+footer{padding:12px 22px;color:#465260;font-size:11.5px;
+border-top:1px solid #1a2330}</style></head><body>
+<header><h1>6. GỌI RA NGOÀI · NHẬN TỪ TRUNK · PHÒNG HỌP</h1><div class="sub">[outbound] pattern _X. · [from-trunk-b] · [conference] · [invalid-exten]</div></header>
+<div class="bar"><button onclick="cp()">📋 Copy toàn bộ</button><span id="st"></span></div>
+<pre id="c"><span class="hd">===== [outbound] =====</span>
+[ Context 'outbound' created by 'pbx_config' ]
+  '_X.' =&gt;          1. NoOp(=== Outbound: ${EXTEN} qua ${TRUNK} ===) [pbx_config]
+                    2. Set(CALLERID(num)=${PUBLIC_NUM})           [pbx_config]
+                    3. Dial(${TRUNK}/${EXTEN},60,t)               [pbx_config]
+                    4. GotoIf($["${DIALSTATUS}" = "ANSWER"]?done) [pbx_config]
+                    5. Playback(ss-noservice)                     [pbx_config]
+                    6. Congestion()                               [pbx_config]
+     [done]         7. Hangup()                                   [pbx_config]
+ 
+-= 1 extension (7 priorities) in 1 context. =-
+ 
+<span class="hd">===== [from-trunk-b] =====</span>
+[ Context 'from-trunk-b' created by 'pbx_config' ]
+  '0952014308' =&gt;   1. NoOp(=== Cuoc goi tu ngoai vao so public 0952014308 ===) [pbx_config]
+                    2. Goto(ivr-main,s,1)                         [pbx_config]
+  's' =&gt;            1. Goto(ivr-main,s,1)                         [pbx_config]
+  '_X.' =&gt;          1. Goto(ivr-main,s,1)                         [pbx_config]
+ 
+-= 3 extensions (4 priorities) in 1 context. =-
+ 
+<span class="hd">===== [conference] =====</span>
+[ Context 'conference' created by 'pbx_config' ]
+  '4084' =&gt;         1. Answer()                                   [pbx_config]
+                    2. Wait(1)                                    [pbx_config]
+                    3. Playback(custom/conf-welcome)              [pbx_config]
+                    4. MeetMe(${CONF_NUM})                        [pbx_config]
+                    5. Hangup()                                   [pbx_config]
+ 
+-= 1 extension (5 priorities) in 1 context. =-
+ 
+<span class="hd">===== [invalid-exten] =====</span>
+[ Context 'invalid-exten' created by 'pbx_config' ]
+  's' =&gt;            1. NoOp(=== So ${EXTEN} khong ton tai ===)    [pbx_config]
+                    2. Playback(ss-noservice)                     [pbx_config]
+                    3. Congestion()                               [pbx_config]
+ 
+-= 1 extension (3 priorities) in 1 context. =-</pre>
+<footer>PROJECT 2 · Nhóm 08 · Asterisk 1.6.2.24</footer>
+<script>function cp(){const t=document.getElementById('c').innerText;
+navigator.clipboard.writeText(t).then(()=>{
+document.getElementById('st').textContent='✓ '+t.length+' ký tự';
+setTimeout(()=>document.getElementById('st').textContent='',2000);});}</script>
+</body></html>

@@ -1,0 +1,32 @@
+TITLE: 10. 12 FILE ÂM THANH LỜI CHÀO TIẾNG VIỆT
+SUB: Chuẩn Asterisk: WAV 8000 Hz / mono / 16-bit PCM
+=== DANH SACH 12 FILE WAV ===
+total 1644
+drwxr-xr-x 2 asterisk asterisk   4096 Dec  6 18:00 .
+drwxr-xr-x 7 asterisk asterisk   4096 Dec  6 18:00 ..
+-rw-r--r-- 1 asterisk asterisk   6444 Dec  6 18:01 beep.wav
+-rw-r--r-- 1 asterisk asterisk 105294 Dec  6 18:01 conf-welcome.wav
+-rw-r--r-- 1 asterisk asterisk 205134 Dec  6 18:01 feedback-thanks.wav
+-rw-r--r-- 1 asterisk asterisk 101070 Dec  6 18:01 goodbye.wav
+-rw-r--r-- 1 asterisk asterisk  94542 Dec  6 18:01 hr-hold.wav
+-rw-r--r-- 1 asterisk asterisk  75726 Dec  6 18:01 invalid-option.wav
+-rw-r--r-- 1 asterisk asterisk  85326 Dec  6 18:01 no-input.wav
+-rw-r--r-- 1 asterisk asterisk 159438 Dec  6 18:01 sales-busy.wav
+-rw-r--r-- 1 asterisk asterisk 117198 Dec  6 18:01 sales-hold.wav
+-rw-r--r-- 1 asterisk asterisk 142542 Dec  6 18:01 tech-busy.wav
+-rw-r--r-- 1 asterisk asterisk 107214 Dec  6 18:01 tech-hold.wav
+-rw-r--r-- 1 asterisk asterisk 351438 Dec  6 18:01 welcome-abc.wav
+
+=== DINH DANG (8kHz mono 16-bit) ===
+beep.wav
+conf-welcome.wav
+feedback-thanks.wav
+goodbye.wav
+hr-hold.wav
+invalid-option.wav
+no-input.wav
+sales-busy.wav
+sales-hold.wav
+tech-busy.wav
+tech-hold.wav
+welcome-abc.wav

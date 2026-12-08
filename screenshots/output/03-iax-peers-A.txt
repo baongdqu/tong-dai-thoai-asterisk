@@ -1,0 +1,8 @@
+TITLE: 3. SỐ NỘI BỘ IAX + TRUNK — TỔNG ĐÀI A
+SUB: 5085 Giám đốc · 7081 Kỹ thuật · 8086 Bán hàng · trunk ToB
+Name/Username    Host                 Mask             Port          Status
+8086             (Unspecified)   (D)  255.255.255.255  0             UNKNOWN
+5085             (Unspecified)   (D)  255.255.255.255  0             UNKNOWN
+ToB/ToA          192.168.209.145 (S)  255.255.255.255  4569 (T)      OK (4 ms)
+7081             (Unspecified)   (D)  255.255.255.255  0             UNKNOWN
+4 iax2 peers [1 online, 3 offline, 0 unmonitored]

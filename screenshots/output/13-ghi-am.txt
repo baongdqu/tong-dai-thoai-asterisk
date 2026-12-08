@@ -1,0 +1,18 @@
+TITLE: 13. FILE GHI ÂM CUỘC GỌI
+SUB: MixMonitor tự động ghi khi gọi vào phòng Giám đốc 5085
+=== FILE GHI AM ===
+total 464
+drwxr-xr-x 2 asterisk asterisk   4096 Dec  6 18:34 .
+drwxr-xr-x 9 asterisk asterisk   4096 Dec  6 18:01 ..
+-rw-r--r-- 1 asterisk asterisk 121004 Dec  6 18:09 gd-20261206-180918-.wav
+-rw-r--r-- 1 asterisk asterisk  73324 Dec  6 18:26 gd-20261206-182647-.wav
+-rw-r--r-- 1 asterisk asterisk  73644 Dec  6 18:30 gd-20261206-183043-.wav
+-rw-r--r-- 1 asterisk asterisk  73644 Dec  6 18:33 gd-20261206-183310-.wav
+-rw-r--r-- 1 asterisk asterisk  73644 Dec  6 18:34 gd-20261206-183435-.wav
+
+=== DINH DANG ===
+gd-20261206-180918-.wav
+gd-20261206-182647-.wav
+gd-20261206-183043-.wav
+gd-20261206-183310-.wav
+gd-20261206-183435-.wav
