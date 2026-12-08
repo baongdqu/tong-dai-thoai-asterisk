@@ -1,0 +1,63 @@
+# ============================================================
+#  .gitignore — Project 2: Xây dựng Tổng đài thoại
+# ============================================================
+
+# ---- Tài liệu gốc của môn học (không phân phối lại) ----
+# Đây là slide/đề bài của giảng viên, không đưa lên repo public
+VOIP-IPPBX.pdf
+1- IP PBX Setup *.zip
+2 - Config 2 IP PBX*.zip
+3 - Advance Config*.zip
+Software*.zip
+4. Asterisk-the-definitive-guide*.pdf
+*.png.tmp
+
+# ---- File nén bài nộp (đưa lên GitHub Releases thay vì commit) ----
+Nhom08_Project2.zip
+
+# ---- Hệ điều hành ----
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ---- IDE / Editor ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.vim/
+
+# ---- VMware (nếu ai đó copy VM vào đây) ----
+*.vmdk
+*.vmem
+*.vmx
+*.vmxf
+*.nvram
+*.vmsd
+*.lck/
+
+# ---- Log / tạm ----
+*.log
+tmp/
+temp/
+*.bak
+*.orig
+*~
+
+# ---- File media nặng (đưa lên Release) ----
+# Bật lại nếu muốn commit video trực tiếp
+# demo-project2.mp4
