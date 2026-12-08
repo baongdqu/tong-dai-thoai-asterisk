@@ -12,7 +12,7 @@ Có **2 tổng đài độc lập**, mỗi cái là 1 máy ảo riêng:
 ```
    ┌────────────────────────┐            ┌────────────────────────┐
    │   TỔNG ĐÀI A           │            │   TỔNG ĐÀI B           │
-   │   192.168.78.128       │            │   192.168.78.129       │
+   │   192.168.209.144       │            │   192.168.209.145       │
    │   (Công ty ABC)        │            │   (PSTN giả lập)       │
    │                        │            │                        │
    │  5085 6086 7081 7082   │            │  0951000008 (khách)    │
@@ -64,13 +64,13 @@ Vì vậy:
 
 ```bash
 # Trên máy ảo A
-ping 192.168.78.129          # phải thấy reply
+ping 192.168.209.145          # phải thấy reply
 
 # Trên máy ảo B
-ping 192.168.78.128
+ping 192.168.209.144
 
 # Kiểm tra cổng IAX2 (4569) có mở không — trên A:
-telnet 192.168.78.129 4569   # thấy "Connected" là OK
+telnet 192.168.209.145 4569   # thấy "Connected" là OK
 ```
 
 **Nếu ping không được** → dừng lại, sửa mạng máy ảo trước. Trunk không bao giờ lên nếu 2 máy không ping được nhau.
@@ -85,14 +85,14 @@ chkconfig iptables off        # tắt luôn sau reboot
 
 ```bash
 # Máy A
-scp configs/A/iax.conf root@192.168.78.128:/etc/asterisk/
-ssh root@192.168.78.128 'cp /etc/asterisk/iax.conf /root/iax.conf.bak'
-ssh root@192.168.78.128 'asterisk -rx "iax2 reload"'
+scp configs/A/iax.conf root@192.168.209.144:/etc/asterisk/
+ssh root@192.168.209.144 'cp /etc/asterisk/iax.conf /root/iax.conf.bak'
+ssh root@192.168.209.144 'asterisk -rx "iax2 reload"'
 
 # Máy B
-scp configs/B/iax.conf root@192.168.78.129:/etc/asterisk/
-ssh root@192.168.78.129 'cp /etc/asterisk/iax.conf /root/iax.conf.bak'
-ssh root@192.168.78.129 'asterisk -rx "iax2 reload"'
+scp configs/B/iax.conf root@192.168.209.145:/etc/asterisk/
+ssh root@192.168.209.145 'cp /etc/asterisk/iax.conf /root/iax.conf.bak'
+ssh root@192.168.209.145 'asterisk -rx "iax2 reload"'
 ```
 
 > 💡 **Luôn backup trước khi ghi đè.** Slide `02.Dialplan.pdf` cũng nhắc: *"Trước khi cấu hình cần lưu lại tập tin extensions.conf gốc"*.
@@ -105,7 +105,7 @@ asterisk -rx "iax2 show peers"
 
 # Kết quả ĐÚNG phải là:
 # Name/Username    Host                  Mask          Port      Status
-# ToB/ToA          192.168.78.129  (S)  255.255.255.255 4569  OK (3 ms)
+# ToB/ToA          192.168.209.145  (S)  255.255.255.255 4569  OK (3 ms)
 #                 ^^^^^^^^^^^^^^ username hiển thị là "ToA" — đó là điều ta muốn
 ```
 
@@ -138,7 +138,7 @@ Log sẽ nói rõ:
 
 | Dòng log | Nguyên nhân |
 |---|---|
-| `Call accepted by 192.168.78.129` | ✅ Thành công |
+| `Call accepted by 192.168.209.145` | ✅ Thành công |
 | `No matching peer found` | `username` không khớp tên section bên kia |
 | `No authority found` | Sai `secret` |
 | `Unable to create channel` | Sai số đích, hoặc `Dial()` sai cú pháp |
@@ -147,12 +147,12 @@ Log sẽ nói rõ:
 
 ```bash
 # A
-scp configs/A/extensions.conf root@192.168.78.128:/etc/asterisk/
-ssh root@192.168.78.128 'asterisk -rx "dialplan reload"'
+scp configs/A/extensions.conf root@192.168.209.144:/etc/asterisk/
+ssh root@192.168.209.144 'asterisk -rx "dialplan reload"'
 
 # B
-scp configs/B/extensions.conf root@192.168.78.129:/etc/asterisk/
-ssh root@192.168.78.129 'asterisk -rx "dialplan reload"'
+scp configs/B/extensions.conf root@192.168.209.145:/etc/asterisk/
+ssh root@192.168.209.145 'asterisk -rx "dialplan reload"'
 ```
 
 Xác minh dialplan đã nạp:
@@ -221,7 +221,7 @@ py -3 scripts/check_pair.py
 Script sẽ kiểm tra 11 điểm và chỉ ra chính xác lỗi nào:
 
 ```
-✔ IP trunk A->B (192.168.78.129) khác IP B->A (192.168.78.128)
+✔ IP trunk A->B (192.168.209.145) khác IP B->A (192.168.209.144)
 ✔ A khai báo username=ToA  để khớp section [ToA] bên B
 ✔ B khai báo username=ToB  để khớp section [ToB] bên A
 ✔ secret 2 đầu trunk giống nhau (123456)
@@ -271,6 +271,6 @@ Bộ cấu hình này **tương đương** với 2 ảnh PDF trong `2 - Config 2
 > ```
 > và thêm dòng vào `[general]`:
 > ```ini
-> register => trixboxa:12345@192.168.78.129
+> register => trixboxa:12345@192.168.209.145
 > ```
 > Nhưng phải khai báo thêm section `[trixboxb]` bên B tương ứng.

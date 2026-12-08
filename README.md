@@ -122,6 +122,9 @@ Khách 0951000008 ──gọi──► 0952014308 (số public)
 
 ## 🚀 Cài đặt
 
+> 📖 **Hướng dẫn chi tiết từng bước**: xem [HUONG-DAN-TRIEN-KHAI.md](HUONG-DAN-TRIEN-KHAI.md)
+> — bao gồm cài CentOS, sửa yum repo EOL, biên dịch Asterisk, clone VM, cấu hình trunk.
+
 ### Yêu cầu
 
 | Thành phần | Phiên bản | Ghi chú |
@@ -343,11 +346,14 @@ project-tong-dai-thoai/
 │   ├── make_beep.py             # tạo tiếng pip 1 kHz
 │   ├── check_config.py          # kiểm tra lỗi cấu hình
 │   ├── check_pair.py            # kiểm tra A <-> B khớp nhau
+│   ├── test.sh                  # 44 mục kiểm thử trên VM
 │   └── package.py               # đóng gói bài nộp
 ├── screenshots/                 # 19 ảnh minh chứng PNG
-├── README.md                    # hướng dẫn chi tiết (bản đầy đủ)
+├── README.md                    # file này
+├── HUONG-DAN-TRIEN-KHAI.md      # hướng dẫn từng bước từ đầu
 ├── HUONG-DAN-LIEN-TONG-DAI.md   # chuyên sâu về trunk IAX2
 ├── MAU-BAO-CAO.md               # khung báo cáo
+├── demo-project2.mp4            # video demo 3:12 (có tiếng)
 └── demo-audio.mp3               # 12 lời chào ghép lại (104s)
 ```
 

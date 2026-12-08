@@ -24,7 +24,7 @@
 
 <br>
 
-**Nhóm:** 08 — Lớp: NT536.Pxx
+**Nhóm:** 08 — Lớp: NT536.P11
 
 </div>
 
@@ -34,10 +34,10 @@
 
 | STT | Họ và tên | MSSV | Email | Công việc phụ trách |
 |:---:|---|---|---|---|
-| 1 | *Nguyễn Văn A* | *2152xxxx* | *a@...* | Cài đặt 2 máy ảo, cấu hình SIP/IAX, trunk liên tổng đài |
-| 2 | *Trần Thị B* | *2152xxxx* | *b@...* | Dialplan, IVR 5 phím, ghi âm lời chào |
-| 3 | *Lê Văn C* | *2152xxxx* | *c@...* | Queue/ACD, MeetMe, VoiceMail |
-| 4 | *Phạm Thị D* | *2152xxxx* | *d@...* | Test, viết báo cáo, quay video demo |
+| 1 | **Nguyễn Duy Quốc Bảo** | 23520119 | baongdqu@gmail.com | Cài đặt 2 máy ảo, cấu hình SIP/IAX, trunk liên tổng đài |
+| 2 | _(thành viên 2)_ | _(MSSV)_ | _(email)_ | Dialplan, IVR 5 phím, ghi âm lời chào |
+| 3 | _(thành viên 3)_ | _(MSSV)_ | _(email)_ | Queue/ACD, MeetMe, VoiceMail |
+| 4 | _(thành viên 4)_ | _(MSSV)_ | _(email)_ | Test, viết báo cáo, quay video demo |
 
 ### Bảng phân công theo tuần
 
@@ -96,9 +96,9 @@ Xây dựng hệ thống tổng đài thoại IP mã nguồn mở (Asterisk) có
 |---|---|
 | Host | Windows 11, CPU 4 nhân, RAM 16 GB |
 | Ảo hóa | VMware Workstation 17 |
-| VM A | Trixbox 2.8.0.4, 1 GB RAM, 20 GB disk, IP `192.168.78.128` |
-| VM B | Trixbox 2.8.0.4 (clone), 1 GB RAM, 20 GB disk, IP `192.168.78.129` |
-| Network | VMnet8 (NAT), dải `192.168.78.0/24` |
+| VM A | Trixbox 2.8.0.4, 1 GB RAM, 20 GB disk, IP `192.168.209.144` |
+| VM B | Trixbox 2.8.0.4 (clone), 1 GB RAM, 20 GB disk, IP `192.168.209.145` |
+| Network | VMnet8 (NAT), dải `192.168.209.0/24` |
 
 ## 2.2. Phần mềm
 
@@ -114,7 +114,7 @@ Xây dựng hệ thống tổng đài thoại IP mã nguồn mở (Asterisk) có
 *(chèn sơ đồ ở mục 2 của README.md)*
 
 ```
-   Host Windows (192.168.78.1)
+   Host Windows (192.168.209.1)
         │
    ┌────┴──── VMnet8 ────┐
    │                     │
@@ -198,7 +198,7 @@ DTMFmode       : RFC2833
 ; configs/A/iax.conf
 [ToB]
 type=friend
-host=192.168.78.129
+host=192.168.209.145
 username=ToA
 secret=123456
 context=from-trunk-b
