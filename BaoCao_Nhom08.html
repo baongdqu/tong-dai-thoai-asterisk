@@ -537,6 +537,9 @@ conf =&gt; 4084,654321,123456
 ;            │     └─ adminpin: lấy quyền quản lý phòng
 ;            └─────── pin: mật khẩu gia nhập
 </code></pre>
+<blockquote>
+<p><strong>Ghi chú triển khai thực tế:</strong> <code>MeetMe()</code> cần module <code>app_meetme</code> + timing source <strong>DAHDI</strong>. Bản Asterisk biên dịch trên CentOS 5.5 không có <code>dahdi-linux</code> nên <code>app_meetme.so</code> không được build (<code>module show like meetme</code> = 0 modules). Nhóm giữ nguyên <code>meetme.conf</code> theo đúng thiết kế và dùng <code>ConfBridge(4084)</code> có sẵn trong Asterisk 1.6.2 để phòng họp chạy thật; mật khẩu gia nhập <code>654321</code> được kiểm tra bằng <code>Authenticate()</code> trước khi vào phòng.</p>
+</blockquote>
 <h2>4.7. Nhạc chờ</h2>
 <pre><code class="language-ini">; musiconhold.conf
 [default]
