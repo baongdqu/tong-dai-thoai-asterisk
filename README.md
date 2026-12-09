@@ -1,4 +1,4 @@
-# ☎️ Project 2 — Xây dựng Tổng đài Thoại (Asterisk)
+﻿# ☎️ Project 2 — Xây dựng Tổng đài Thoại (Asterisk)
 
 > Đồ án môn **Công nghệ Truyền thông Đa phương tiện (NT536)**
 > Khoa Mạng máy tính & Truyền thông — Trường Đại học Công nghệ Thông tin (UIT)
@@ -328,7 +328,7 @@ Xem ở [`screenshots/output/`](screenshots/output/) — mỗi bộ có 3 dạng
 | `demo-project2.mp4` | 3:12 | Quay màn hình Windows Terminal thật, có tiếng (bản CLI cũ) |
 | `demo-project2-full.mp4` | 1:38 | **Render từ text — đầy đủ 100%, không bị cửa sổ che** |
 | `demo-project2-softphone.mp4` | 2:04 | **Quay thật 3 softphone MicroSIP**: gọi nội bộ, IVR, queue, phòng họp 4084 + PIN, hộp thư 500 |
-| `demo-project2-softphone-thuyet-minh.mp4` | **2:40** | ⭐ Bản **thuyết minh tiếng Việt + phụ đề**: mỗi cảnh có **khung hình dừng (freeze)** để đọc thuyết minh, xong mới chạy tiếp footage — **không chồng tiếng** |
+| `demo-project2-softphone-thuyet-minh.mp4` | **2:37** | ⭐ Bản **thuyết minh tiếng Việt + phụ đề + nhạc nền**: mỗi cảnh có **khung hình dừng (freeze)** để đọc thuyết minh, xong mới chạy footage — **không chồng tiếng** |
 
 Bản `thuyet-minh` cấu trúc: intro `DEMO TỔNG ĐÀI ASTERISK — NHÓM 08` → **thẻ cảnh** (ảnh dừng + thuyết minh + phụ đề)
 → **footage thật** (âm thanh cuộc gọi gốc, có badge cảnh) → … → outro. Vì thuyết minh và footage
@@ -508,3 +508,4 @@ Dự án phục vụ mục đích học tập. Tài liệu gốc của môn họ
 TP. Hồ Chí Minh, tháng 12 năm 2026
 
 </div>
+
