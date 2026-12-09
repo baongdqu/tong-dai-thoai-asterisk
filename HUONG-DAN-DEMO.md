@@ -1,4 +1,4 @@
-# 🎤 HƯỚNG DẪN DEMO — BÁO CÁO SÁNG MAI
+﻿# 🎤 HƯỚNG DẪN DEMO — BÁO CÁO SÁNG MAI
 
 > Dành cho buổi báo cáo **Project 2 — Xây dựng tổng đài thoại IP (Nhóm 08)**
 > Mục tiêu: **12 phút** trình diễn trước thầy, chứng minh hệ thống **chạy thật**, không chỉ nói trên slide.
@@ -360,9 +360,10 @@ CÂU CHỐT
 | Video thật 3:12 | `Desktop\Nhom08_Project2\demo-project2.mp4` |
 | Video tổng hợp 1:38 | `Desktop\Nhom08_Project2\demo-project2-full.mp4` |
 | **Video softphone mới 2:04** | `Desktop\Nhom08_Project2\demo-project2-softphone.mp4` |
-| ⭐ **Video có thuyết minh 2:12** | `Desktop\Nhom08_Project2\demo-project2-softphone-thuyet-minh.mp4` |
+| ⭐ **Video có thuyết minh 2:40** | `Desktop\Nhom08_Project2\demo-project2-softphone-thuyet-minh.mp4` |
 | Ảnh minh chứng | `Desktop\Nhom08_Project2\screenshots\` |
 
 ---
 
 📌 **Việc duy nhất còn lại của bạn tối nay:** mở 3 shortcut MicroSIP, gọi thử 1 vòng cho chắc micro/loa, tải sẵn PDF + video, rồi tạo snapshot `DEMO-OK`. Sáng mai chỉ việc bật máy.
+
