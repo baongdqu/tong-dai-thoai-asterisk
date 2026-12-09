@@ -360,7 +360,7 @@ CÂU CHỐT
 | Video thật 3:12 | `Desktop\Nhom08_Project2\demo-project2.mp4` |
 | Video tổng hợp 1:38 | `Desktop\Nhom08_Project2\demo-project2-full.mp4` |
 | **Video softphone mới 2:04** | `Desktop\Nhom08_Project2\demo-project2-softphone.mp4` |
-| ⭐ **Video có thuyết minh 2:37** | `Desktop\Nhom08_Project2\demo-project2-softphone-thuyet-minh.mp4` |
+| ⭐ **Video có thuyết minh 2:51** | `Desktop\Nhom08_Project2\demo-project2-softphone-thuyet-minh.mp4` |
 | Ảnh minh chứng | `Desktop\Nhom08_Project2\screenshots\` |
 
 ---

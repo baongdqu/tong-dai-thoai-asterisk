@@ -328,12 +328,14 @@ Xem ở [`screenshots/output/`](screenshots/output/) — mỗi bộ có 3 dạng
 | `demo-project2.mp4` | 3:12 | Quay màn hình Windows Terminal thật, có tiếng (bản CLI cũ) |
 | `demo-project2-full.mp4` | 1:38 | **Render từ text — đầy đủ 100%, không bị cửa sổ che** |
 | `demo-project2-softphone.mp4` | 2:04 | **Quay thật 3 softphone MicroSIP**: gọi nội bộ, IVR, queue, phòng họp 4084 + PIN, hộp thư 500 |
-| `demo-project2-softphone-thuyet-minh.mp4` | **2:37** | ⭐ Bản **thuyết minh tiếng Việt + phụ đề + nhạc nền**: mỗi cảnh có **khung hình dừng (freeze)** để đọc thuyết minh, xong mới chạy footage — **không chồng tiếng** |
+| `demo-project2-softphone-thuyet-minh.mp4` | **2:51** | ⭐ Bản **thuyết minh tiếng Việt 4 giọng + phụ đề + nhạc nền**: mỗi cảnh có **khung hình dừng (freeze)** để đọc thuyết minh, xong mới chạy footage — **không chồng tiếng** |
 
 Bản `thuyet-minh` cấu trúc: intro `DEMO TỔNG ĐÀI ASTERISK — NHÓM 08` → **thẻ cảnh** (ảnh dừng + thuyết minh + phụ đề)
 → **footage thật** (âm thanh cuộc gọi gốc, có badge cảnh + nhãn *âm thanh gốc*) → … → outro.
+**Bốn giọng tách biệt** để người nghe phân biệt vai: dẫn chuyện (nam trầm), kỹ thuật viên (nam cao),
+khách hàng (nữ cao), điều phối viên (nữ trầm) — cao độ đo thực tế 124–260 Hz.
 Thuyết minh và footage tách riêng nên **không chồng tiếng**; có **nhạc nền** (nhạc chờ Asterisk, CC) ở mức nhỏ,
-âm thanh chuẩn hoá **-16 LUFS / -1.4 dBTP**, chuyển cảnh fadeblack 0.4 s.
+âm thanh chuẩn hoá **-16.8 LUFS / -1.7 dBTP**, chuyển cảnh fadeblack 0.4 s.
 
 Bản `softphone` (không thuyết minh) được quay ngày 09/12/2026 với **3 máy thật**
 (6086, 8080, 1101) đăng ký vào 2 tổng đài; tiếng nói trong cuộc gọi đi qua
