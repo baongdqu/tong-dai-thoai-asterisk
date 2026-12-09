@@ -331,8 +331,9 @@ Xem ở [`screenshots/output/`](screenshots/output/) — mỗi bộ có 3 dạng
 | `demo-project2-softphone-thuyet-minh.mp4` | **2:37** | ⭐ Bản **thuyết minh tiếng Việt + phụ đề + nhạc nền**: mỗi cảnh có **khung hình dừng (freeze)** để đọc thuyết minh, xong mới chạy footage — **không chồng tiếng** |
 
 Bản `thuyet-minh` cấu trúc: intro `DEMO TỔNG ĐÀI ASTERISK — NHÓM 08` → **thẻ cảnh** (ảnh dừng + thuyết minh + phụ đề)
-→ **footage thật** (âm thanh cuộc gọi gốc, có badge cảnh) → … → outro. Vì thuyết minh và footage
-tách riêng nên không xảy ra hiện tượng hai giọng nói chồng nhau.
+→ **footage thật** (âm thanh cuộc gọi gốc, có badge cảnh + nhãn *âm thanh gốc*) → … → outro.
+Thuyết minh và footage tách riêng nên **không chồng tiếng**; có **nhạc nền** (nhạc chờ Asterisk, CC) ở mức nhỏ,
+âm thanh chuẩn hoá **-16 LUFS / -1.4 dBTP**, chuyển cảnh fadeblack 0.4 s.
 
 Bản `softphone` (không thuyết minh) được quay ngày 09/12/2026 với **3 máy thật**
 (6086, 8080, 1101) đăng ký vào 2 tổng đài; tiếng nói trong cuộc gọi đi qua
@@ -508,4 +509,5 @@ Dự án phục vụ mục đích học tập. Tài liệu gốc của môn họ
 TP. Hồ Chí Minh, tháng 12 năm 2026
 
 </div>
+
 
