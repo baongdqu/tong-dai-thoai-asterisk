@@ -335,7 +335,7 @@ Bản `thuyet-minh` cấu trúc: intro `DEMO TỔNG ĐÀI ASTERISK — NHÓM 08`
 **Bốn giọng tách biệt** để người nghe phân biệt vai: dẫn chuyện (nam trầm), kỹ thuật viên (nam cao),
 khách hàng (nữ cao), điều phối viên (nữ trầm) — cao độ đo thực tế 124–260 Hz.
 Thuyết minh và footage tách riêng nên **không chồng tiếng**; có **nhạc nền** (nhạc chờ Asterisk, CC) ở mức nhỏ,
-âm thanh chuẩn hoá **-16.8 LUFS / -1.7 dBTP**, chuyển cảnh fadeblack 0.4 s.
+âm thanh chuẩn hoá **-16.5 LUFS / -1.9 dBTP**, chuyển cảnh fadeblack 0.4 s.
 
 Bản `softphone` (không thuyết minh) được quay ngày 09/12/2026 với **3 máy thật**
 (6086, 8080, 1101) đăng ký vào 2 tổng đài; tiếng nói trong cuộc gọi đi qua
@@ -511,5 +511,6 @@ Dự án phục vụ mục đích học tập. Tài liệu gốc của môn họ
 TP. Hồ Chí Minh, tháng 12 năm 2026
 
 </div>
+
 
 
