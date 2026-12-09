@@ -13,6 +13,9 @@ triển khai thực tế trên 2 máy ảo VMware.
 
 > 📦 **[Tải bản nộp đầy đủ (ZIP 12.5 MB)](https://github.com/baongdqu/tong-dai-thoai-asterisk/releases/latest)**
 > — gồm báo cáo, ảnh minh chứng, video demo, cấu hình và âm thanh.
+>
+> 🎤 **[Kịch bản demo 12 phút trước lớp](HUONG-DAN-DEMO.md)**
+> — timeline, lệnh cần chạy, cheat sheet số máy, 12 câu hỏi thầy hay hỏi và phương án dự phòng.
 
 ---
 
@@ -25,6 +28,7 @@ triển khai thực tế trên 2 máy ảo VMware.
 - [Cấu hình](#-cấu-hình)
 - [Kiểm thử](#-kiểm-thử)
 - [Bằng chứng thực tế](#-bằng-chứng-thực-tế)
+- [Kịch bản demo](HUONG-DAN-DEMO.md)
 - [Cấu trúc repo](#-cấu-trúc-repo)
 - [Công nghệ](#-công-nghệ)
 
@@ -435,6 +439,7 @@ project-tong-dai-thoai/
 ├── demo-audio.mp3               # 🔊 12 lời chào ghép (104s)
 │
 ├── README.md
+├── HUONG-DAN-DEMO.md            # 🎤 kịch bản demo 12 phút + cheat sheet + Q&A
 ├── HUONG-DAN-TRIEN-KHAI.md      # hướng dẫn từng bước từ đầu
 ├── HUONG-DAN-LIEN-TONG-DAI.md   # chuyên sâu về trunk IAX2
 └── MAU-BAO-CAO.md               # nguồn của báo cáo PDF
