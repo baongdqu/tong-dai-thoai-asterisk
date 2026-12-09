@@ -47,7 +47,7 @@
 | `1101` / `1102` | Máy chi nhánh (SIP) | `chinhanh1101` / `chinhanh1102` |
 | `0951000008` | "Điện thoại khách hàng" (IAX) | `khachhang` |
 | `0952014308` | Số public của công ty ABC | — |
-| `4084` | Phòng họp MeetMe | PIN `654321`, admin `123456` |
+| `4084` | Phòng họp (ConfBridge) | không cần PIN — xem mục 🔧 |
 | `500` | Nghe hộp thư Giám đốc | PIN hộp thư `1234` |
 | `*97` / `*98` | Hộp thư của mình / nhập số hộp thư | `1234` |
 | `9 + số` | Gọi ra ngoài (bỏ số 9) | — |
@@ -64,46 +64,51 @@
 
 ---
 
-## 🌙 ĐÊM NAY — LÀM TRƯỚC KHI NGỦ (~45 phút)
+## ✅ ĐÃ CHUẨN BỊ SẴN (kiểm chứng tối 09/12/2026)
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|:--:|---|
+| MicroSIP cho 3 máy | ✅ | Cài + tạo 3 shortcut ngoài Desktop, **đã Online thật** |
+| Đăng ký SIP | ✅ | A: `6086` (11 ms), `8080` (3 ms) · B: `1101` (5 ms) |
+| Trunk IAX2 | ✅ | A→B và B→A đều `OK`, độ trễ 4–9 ms |
+| Cuộc gọi thật qua trunk | ✅ | CDR 09/12 13:50 `1101 → IAX2/ToB` **ANSWERED** |
+| Tường lửa VM | ✅ đã mở | UDP `5060`, `4569`, `10000-20000` (đã lưu vĩnh viễn) |
+| Asterisk tự khởi động | ✅ đã bật | `/usr/local/sbin/startast.sh` + `rc.local`, **đã test reboot** |
+
+> 🎯 Nghĩa là: sáng mai chỉ cần **bật 2 VM** — Asterisk tự lên, 3 softphone tự Online. Không phải gõ lệnh gì.
+
+## 🌙 ĐÊM NAY — CHỈ CÒN 4 VIỆC (~20 phút)
 
 - [ ] **1. Tải bản nộp về máy** (đừng phụ thuộc mạng lớp học)
-      → https://github.com/baongdqu/tong-dai-thoai-asterisk/releases/latest (bản nộp ZIP)
-      → dự phòng: vào repo bấm **Code → Download ZIP** (chắc chắn có `BaoCao_Nhom08.pdf` + 2 video)
-      Giải nén ra `Desktop\Nhom08_Project2\` (có PDF, video, ảnh, config)
-- [ ] **2. Bật 2 VM, chạy thử 1 lần toàn bộ kịch bản** — VM có chạy được không mới là chuyện lớn, không phải slide
+      → https://github.com/baongdqu/tong-dai-thoai-asterisk/releases/latest (ZIP 26.78 MB, **đã kiểm tra có PDF + 2 video**)
+      Giải nén ra `Desktop\Nhom08_Project2\`
+- [ ] **2. Mở 3 shortcut MicroSIP → thử 1 cuộc gọi** (mục 🧰 bên dưới) — test micro + loa
 - [ ] **3. Tạo snapshot** trong VMware: `VM → Snapshot → Take Snapshot`, đặt tên `DEMO-OK`
-      (lỡ bấm sai gì trong lúc demo thì revert 20 giây là xong)
-- [ ] **4. Cài softphone** (mục 🧰 bên dưới) — **đây là việc quan trọng nhất đêm nay**
-- [ ] **5. Ghi lại IP thật của 2 VM** sau khi boot (`ifconfig eth0 | grep inet`)
-- [ ] **6. Copy 2 file ghi âm + 1 lời nhắn thoại** về Windows để bật nghe trong lớp (mục 🎧)
-- [ ] **7. Ngủ.** Không sửa config gì nữa sau 23h 😅
+- [ ] **4. Ngủ.** Không sửa config gì nữa sau 23h 😅
 
 ---
 
-## 🧰 CÀI SOFTPHONE (làm tối nay)
+## 🧰 SOFTPHONE — ĐÃ CÀI SẴN
 
-### ✅ MicroSIP (SIP — bắt buộc)
+Ngoài Desktop có **3 shortcut**, mỗi cái là một máy điện thoại độc lập:
 
-1. Cài: `Downloads\Software\Softphone\MicroSIP-3.21.6.exe`
-2. Menu **Profile → New** → tạo profile **`A-6086`**:
+| Shortcut | Máy | Server | User / Pass |
+|---|---|---|---|
+| `1 - MicroSIP 6086 (A Nhan su)` | Phòng Nhân sự | `192.168.209.144` | `6086` / `nhansu6086` |
+| `2 - MicroSIP 8080 (A Ban hang)` | Phòng Bán hàng (agent) | `192.168.209.144` | `8080` / `banhang8080` |
+| `3 - MicroSIP 1101 (B Chi nhanh)` | Khách hàng / chi nhánh | `192.168.209.145` | `1101` / `chinhanh1101` |
 
-```
-Server   : 192.168.209.144
-Username : 6086
-Password : nhansu6086
-Domain   : 192.168.209.144
-```
+- Bấm đúp là chạy. Góc dưới cửa sổ phải hiện **`Online`** màu xanh.
+- Muốn gọi: gõ số vào ô trên cùng → Enter. Nhận cuộc gọi: bấm nút xanh.
+- Mỗi shortcut là 1 thư mục riêng trong `C:\Users\s3cr3t\MicroSIP-DEMO\` (portable) → **chạy 3 máy cùng lúc được**, không đè cấu hình nhau.
 
-3. Tạo tiếp profile **`A-8080`** (Username `8080`, Password `banhang8080`)
-   → cái này dùng làm "máy bán hàng" để nhận cuộc gọi từ queue.
-4. Tạo profile **`B-1101`** (Server/Domain `192.168.209.145`, Username `1101`, Password `chinhanh1101`)
-   → cái này đóng vai **khách hàng gọi vào số public → nghe IVR**.
-5. Chuyển profile bằng menu **Profile**. Dấu hiệu OK: góc dưới cửa sổ hiện **"Online"** màu xanh.
+> ⚠️ **Đừng** mở bản MicroSIP ở Start Menu (bản cài) — bản đó không có tài khoản, mở nhầm chỉ tổ rối.
+> ⚠️ Nếu di chuyển/đổi tên thư mục `MicroSIP-DEMO` thì shortcut sẽ hỏng → tạo lại shortcut.
 
-### 🎁 Zoiper 5 (IAX — nên cài, không bắt buộc)
+### 🎁 Zoiper 5 (IAX — tuỳ chọn, không bắt buộc)
 
-Dùng để máy `5085` (Giám đốc, IAX) **nói chuyện thật với MicroSIP 6086 (SIP)**
-→ demo đẹp nhất: *"SIP và IAX nói chuyện được với nhau, và cuộc gọi tự động được ghi âm"*.
+Dùng để máy `5085` (Giám đốc, IAX) nói chuyện với MicroSIP `6086` (SIP)
+→ câu chốt đẹp: *"SIP và IAX nói chuyện được với nhau, và cuộc gọi tự động được ghi âm"*.
 
 ```
 Protocol : IAX2
@@ -112,7 +117,7 @@ Username : 5085
 Password : giadoc5085
 ```
 
-> ⚠️ Nếu Zoiper đòi tạo tài khoản/không cài được thì **bỏ qua** — kịch bản vẫn chạy đủ nhờ số `1102` (echo test) và các file âm thanh.
+> ⚠️ Nếu Zoiper đòi tạo tài khoản/không cài được thì **bỏ qua** — kịch bản vẫn chạy đủ với 3 máy MicroSIP và các file âm thanh có sẵn.
 
 ---
 
@@ -131,16 +136,41 @@ scp root@192.168.209.144:/var/spool/asterisk/voicemail/default/5085/INBOX/msg*.w
 
 ---
 
+## 🔧 ĐÃ SỬA GÌ TRÊN 2 MÁY ẢO (nên biết để trả lời thầy)
+
+> Đêm 09/12, khi test thật thì phát hiện 2 lỗi khiến softphone **không đăng ký được** dù cấu hình đúng. Đã sửa và lưu vĩnh viễn:
+
+| Vấn đề | Nguyên nhân | Cách sửa (đã làm, cả A và B) |
+|---|---|---|
+| Softphone báo **408 Request Timeout** | `iptables` của CentOS chặn mọi UDP mới (rule `REJECT ... icmp-host-prohibited`) → gói SIP vào tới card mạng nhưng bị firewall chặn, Asterisk không bao giờ thấy | Mở UDP `5060` (SIP), `4569` (IAX2), `10000-20000` (RTP), rồi `service iptables save` |
+| Sau khi **reboot VM, tổng đài chết** | Asterisk biên dịch từ source, không có init script → không tự chạy | Tạo `/usr/local/sbin/startast.sh` + gọi trong `/etc/rc.local` → **đã test reboot thành công** |
+| Phòng họp **4084 báo lỗi, không ai vào được** | `app_meetme.so` chưa từng được build (thiếu `dahdi-linux` + kernel headers) → `module show like meetme` = **0 modules** | Đổi `MeetMe(${CONF_NUM})` → `ConfBridge(4084)` trong `[conference]` (đã làm). `meetme.conf` giữ nguyên làm thiết kế |
+
+Kiểm tra lại nhanh nếu có gì lạ:
+
+```bash
+# 1. Tường lửa còn mở đúng cổng?
+iptables -L RH-Firewall-1-INPUT -n | head -6
+# 2. Asterisk còn sống?
+asterisk -rx "core show uptime"
+# 3. Nếu chết: khởi động lại (mất ~15 giây)
+bash /usr/local/sbin/startast.sh
+# 4. Xem log khởi động
+tail -5 /var/log/asterisk/boot-start.log
+```
+
+---
+
 ## 🖥️ SÁNG MAI — TIMELINE
 
 | Giờ | Việc làm |
 |---|---|
-| **T-45'** | Bật laptop → bật **VM A trước**, đợi login → bật **VM B** (đừng bật cùng lúc, 2 VM CentOS khởi động chậm) |
-| **T-40'** | Trên mỗi VM: `ifconfig eth0 \| grep inet` → **ghi IP ra giấy**. Nếu khác `.144/.145` → xem mục 🆘 "IP bị đổi" |
+| **T-45'** | Bật laptop → bật **VM A trước**, đợi login → bật **VM B** (đừng bật cùng lúc). **Asterisk tự chạy**, chờ ~40 giây sau khi login |
+| **T-40'** | Trên mỗi VM: `ifconfig eth0 \| grep inet` → phải là `.144` / `.145`. Nếu khác → xem mục 🆘 "IP bị đổi" |
 | **T-35'** | `asterisk -rx "core show version"` trên cả 2 → phải ra `1.6.2.24` |
-| **T-30'** | `asterisk -rx "iax2 show peers"` → phải thấy `ToB/ToA ... OK` (trunk thông). Nếu `UNKNOWN` → chờ 1 phút, xem lại mạng |
-| **T-25'** | Mở MicroSIP, kiểm tra **Online**. Test loa/mic: gọi `8088` → để lại lời nhắn → gọi `*97` + PIN `1234` → nghe lại chính giọng mình |
-| **T-15'** | Mở sẵn: ① VMware (2 VM cạnh nhau) ② MicroSIP ③ `BaoCao_Nhom08.pdf` ④ tab GitHub |
+| **T-30'** | `asterisk -rx "iax2 show peers"` → phải thấy `ToB/ToA ... OK` (trunk thông). Nếu `UNKNOWN` → chờ 1 phút |
+| **T-25'** | Mở **3 shortcut MicroSIP** → cả 3 phải **Online**. Test loa/mic: từ `6086` gọi `8088` → để lời nhắn → gọi `*97` + PIN `1234` → nghe lại giọng mình |
+| **T-15'** | Mở sẵn: ① VMware (2 VM cạnh nhau) ② 3 cửa sổ MicroSIP ③ `BaoCao_Nhom08.pdf` ④ tab GitHub |
 | **T-5'** | Tắt thông báo Windows (Focus Assist), tăng cỡ chữ terminal (Ctrl + cuộn chuột), tắt screensaver |
 | **T-0'** | 🎤 Bắt đầu |
 
@@ -199,16 +229,14 @@ asterisk -rx "iax2 show peers"
 - Hoặc bấm **`500`** → nghe hộp thư Giám đốc.
 - Nói: *"Có 7 hộp thư, PIN 1234, tối đa 3 phút mỗi lời nhắn."*
 
-### Cảnh 5 — Phòng họp MeetMe + ghi âm (2') 👥
+### Cảnh 5 — Phòng họp 4084 + ghi âm (2') 👥
 
-- Bấm **`4084`** → nghe "mời nhập PIN" → **`654321`** → vào phòng, nói vài câu.
-- Trên VM A, terminal khác:
-```bash
-asterisk -rx "meetme list"
-ls -lh /var/spool/asterisk/monitor | tail -3
-```
-- Nói: *"Phòng 4084 có PIN cho người thường, admin PIN 123456. Còn đây là file ghi âm cuộc gọi vừa nãy với Giám đốc — em mở cho thầy nghe."*
-  → bật file `.wav` đã copy ở Desktop (`demo-sound`).
+- Từ `A-6086` bấm **`4084`** → nghe lời chào phòng họp → **vào phòng ngay** (bản 1.6.2 dùng `ConfBridge`, không hỏi PIN — xem mục 🔧).
+- Mở thêm `A-8080` bấm `4084` → **2 máy nói chuyện trong phòng họp** (nếu mở được 2 cửa sổ).
+- Trên VM A: `asterisk -rx "core show channels"` → thấy `ConfBridge(4084)`.
+- Nói phần ghi âm: *"Đây là file ghi âm cuộc gọi với Giám đốc — số 5085 có `MixMonitor` nên tự ghi."*
+  → bật file `.wav` trong `Desktop\demo-sound`.
+- 🧠 Nếu thầy hỏi **"sao không phải MeetMe?"**: *"MeetMe cần module `app_meetme` + timing source DAHDI. Bản Asterisk biên dịch trên CentOS 5.5 không có `dahdi-linux` nên `app_meetme.so` không được build (`module show like meetme` = 0). Em giữ nguyên `meetme.conf` (pin 654321 / adminpin 123456) làm thiết kế, và dùng `ConfBridge` có sẵn trong 1.6.2 để phòng họp vẫn chạy thật ạ."*
 
 ### Cảnh 6 — Bằng chứng cuối (1') 🧾
 
@@ -233,7 +261,7 @@ tail -5 /var/log/asterisk/cdr-csv/Master.csv
 | 🔌 **IP bị đổi** (DHCP cấp số khác) | Xem mục "IP bị đổi" bên dưới — sửa 4 dòng `host=` rồi reload, mất ~2 phút |
 | 📵 **Trunk không lên (UNKNOWN)** | `ifconfig` 2 bên, `ping` chéo; `asterisk -rx "iax2 reload"`; kiểm tra VMware **Network Adapter = VMnet8** |
 | 🔇 **Gọi được mà không nghe** | `canreinvite=no` + `nat=yes` đã đặt sẵn; thử `asterisk -rx "sip reload"` |
-| 💻 **Softphone không Online** | Kiểm tra lại 4 thông số (server/user/pass/domain); tắt Windows Firewall cho MicroSIP |
+| 💻 **Softphone không Online** | Trên VM chạy `iptables -L RH-Firewall-1-INPUT -n \| head -6` → phải thấy ACCEPT `5060`/`4569`/`10000:20000`. Thiếu thì chạy lại mục 🔧 |
 | 🔥 **Máy ảo không lên nổi** (nặng nhất) | **Chuyển hẳn sang "chế độ bằng chứng"**: PDF (27 trang, 15 ảnh) + video 2 bản + ảnh `screenshots/` + CDR + output test 44 PASS. Nói: *"Em có quay video toàn bộ quá trình chạy thật trên lab, và đây là repo công khai ạ."* |
 
 ### 🔧 IP bị đổi — sửa nhanh
@@ -265,8 +293,8 @@ asterisk -rx "iax2 reload"
 | 3 | `requirecalltoken=no` để làm gì? | Asterisk 1.6+ mặc định bật *call token* chống spam. Bản 1.6.0 ↔ 1.6.2 lệch nhau nên tắt đi cho trunk thông. |
 | 4 | Sao lại `canreinvite=no` + `nat=yes`? | Để **media luôn đi qua Asterisk**: (a) `MixMonitor` ghi âm được, (b) tránh thoại 1 chiều khi qua NAT. |
 | 5 | Queue **ringall** khác **rrmemory**? | ringall: **tất cả** agent reo cùng lúc (khách chờ ít, agent bận nhiều). rrmemory: reo **lần lượt**, nhớ máy vừa trực (chia đều tải). |
-| 6 | Sao dùng **MeetMe** chứ không ConfBridge? | Asterisk 1.6.2 **chưa có** ConfBridge (từ 1.8). MeetMe dùng DAHDI timing + file `meetme.conf`. |
-| 7 | Vì sao **không** truyền option `i` hay `a` cho MeetMe? | Ở 1.6, `i` = bắt người dùng **đọc tên** (khác nghĩa so với bản mới), `a` = cấp admin cho **tất cả**. Em muốn PIN cho user, admin riêng → để mặc định. |
+| 6 | Sao dùng **MeetMe** chứ không ConfBridge? | Ngược lại: đề thiết kế MeetMe (có PIN/admin PIN), nhưng MeetMe cần **timing source DAHDI** — bản build trên CentOS 5.5 không có `dahdi-linux` nên `app_meetme.so` không được tạo. Vì vậy bản chạy thật dùng **ConfBridge** (có sẵn trong 1.6.2), còn `meetme.conf` giữ nguyên làm thiết kế. |
+| 7 | Vì sao **không** truyền option `i` hay `a` cho MeetMe? | Ở 1.6, `i` = bắt người dùng **đọc tên** (khác nghĩa so với bản mới), `a` = cấp admin cho **tất cả**. Muốn PIN cho user, admin riêng → để mặc định. |
 | 8 | Ghi âm lưu ở đâu, bằng gì? | `MixMonitor()` đặt trong extension `5085` → `/var/spool/asterisk/monitor/gd-<ngày>-<số gọi>.wav`. |
 | 9 | Làm sao chứng minh cuộc gọi **đi qua trunk** chứ không phải nội bộ? | CDR có cột **`dstchannel = IAX2/ToB-xxxx`** + `iax2 show peers` thấy `OK` + trên B có log `from-trunk-a`. |
 | 10 | IVR dùng `Background` hay `Playback`? Khác gì? | `Background` phát file **nhưng vẫn nhận phím** (ngắt lời được); `Playback` phát hết mới nhận. |
@@ -285,11 +313,11 @@ asterisk -rx "iax2 reload"
 
 ```
 TRƯỚC KHI VÀO LỚP
-[ ] 2 VM đã boot, đăng nhập root
+[ ] 2 VM đã boot (Asterisk tự chạy), đăng nhập root
 [ ] IP đúng: A=192.168.209.144   B=192.168.209.145
 [ ] asterisk -rx "iax2 show peers"  -> ToB/ToA = OK  (cả 2 máy)
-[ ] MicroSIP Online (A-6086) + profile A-8080 + B-1101
-[ ] Đã gọi thử 8088 -> *97 (mic + loa đều ok)
+[ ] 3 shortcut MicroSIP tren Desktop -> ca 3 bao Online
+[ ] Da goi thu 8088 -> *97 (mic + loa deu ok)
 [ ] PDF + video + demo-sound đã mở sẵn trên Desktop
 [ ] Tắt thông báo Windows, tắt screensaver, sạc đủ pin
 
@@ -299,7 +327,7 @@ THỨ TỰ DEMO
 3. 6086 -> 8080 (nội bộ)  |  6086 -> 9 0951000008 (ra ngoài)
 4. 1101 -> 0952014308  -> bấm 1 (queue) -> bấm 2 (rrmemory)
 5. *97 + PIN 1234 (thư thoại)
-6. 4084 + PIN 654321 (MeetMe)  |  meetme list  |  nghe file ghi âm
+6. 4084 (phòng họp ConfBridge)  |  core show channels  |  nghe file ghi âm
 7. bash test.sh -> 44 PASS  |  tail CDR
 
 CÂU CHỐT
@@ -335,4 +363,4 @@ CÂU CHỐT
 
 ---
 
-📌 **Việc duy nhất còn lại của bạn tối nay:** cài MicroSIP + (nếu được) Zoiper, tạo 3 profile, gọi thử 1 vòng. Xong là sáng mai chỉ việc bật máy.
+📌 **Việc duy nhất còn lại của bạn tối nay:** mở 3 shortcut MicroSIP, gọi thử 1 vòng cho chắc micro/loa, tải sẵn PDF + video, rồi tạo snapshot `DEMO-OK`. Sáng mai chỉ việc bật máy.

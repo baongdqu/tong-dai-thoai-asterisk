@@ -469,6 +469,7 @@ Những lỗi thực tế đã gặp và cách xử lý (rút ra từ quá trìn
 |---|---|---|
 | `No matching peer found` | `username` không khớp section đối diện | Đặt `username=ToA` ở A, `username=ToB` ở B |
 | `Unable to open timing device` | MeetMe cần Dahdi | `modprobe dahdi` hoặc dùng ConfBridge |
+| `MeetMe()` lỗi, `meetme list` không tồn tại | `app_meetme.so` không được build vì thiếu `dahdi-linux` | `module show like meetme` = 0 modules → đổi sang `ConfBridge()` (có sẵn từ 1.6.2) |
 | Vào 4084 không hỏi PIN | Section sai tên | Phải là `[rooms]` |
 | `Unknown keyword: monitor-join` | Không có trong app_queue 1.6.2 | Xoá dòng đó |
 | Asterisk tự tắt khi đóng SSH | Nhận SIGHUP | Khởi động bằng `setsid ... &` |
@@ -476,6 +477,8 @@ Những lỗi thực tế đã gặp và cách xử lý (rút ra từ quá trìn
 | yum lỗi `baseurl` | CentOS 5.5 đã EOL | Dùng `vault.centos.org` hoặc mirror HTTP |
 | Windows SSH ↔ CentOS 5 | Thuật toán cũ bị gỡ | `-o KexAlgorithms=+diffie-hellman-group1-sha1` |
 | Clone VM trùng MAC/UUID | Copy giữ nguyên `.vmx` | Đổi `uuid.bios` + `uuid.location` |
+| Softphone báo **408 Request Timeout** dù cấu hình đúng | `iptables` CentOS chặn UDP mới (`REJECT ... icmp-host-prohibited`) — gói tới card mạng nhưng bị firewall chặn | Mở `5060/udp` (SIP), `4569/udp` (IAX2), `10000-20000/udp` (RTP) trong chain `RH-Firewall-1-INPUT`, rồi `service iptables save` |
+| Reboot VM xong tổng đài không chạy | Asterisk biên dịch từ source, không có init script | Tạo `/usr/local/sbin/startast.sh` và gọi trong `/etc/rc.local` |
 
 ---
 
