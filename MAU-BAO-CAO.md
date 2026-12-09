@@ -34,7 +34,7 @@
 
 | STT | Họ và tên | MSSV | Email | Công việc phụ trách |
 |:---:|---|---|---|---|
-| 1 | **Nguyễn Duy Quốc Bảo** | 23520119 | baongdqu@gmail.com | Cài đặt 2 máy ảo, cấu hình SIP/IAX, trunk liên tổng đài |
+| 1 | **Nguyễn Duy Quốc Bảo** | 23520119 | 23520119@gm.uit.edu.vn | Cài đặt 2 máy ảo, cấu hình SIP/IAX, trunk liên tổng đài |
 | 2 | **Nguyễn Hoàng Trung Hải** | 21520808 | 21520808@gm.uit.edu.vn | Dialplan, IVR 5 phím, ghi âm lời chào |
 
 ### Bảng phân công theo tuần
