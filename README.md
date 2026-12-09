@@ -321,17 +321,22 @@ screenshots/source/html/01-extensions-conf.html    (copy được)
 Xem ở [`screenshots/output/`](screenshots/output/) — mỗi bộ có 3 dạng:
 `.png` (ảnh), `.html` (copy text), `.txt` (thuần text).
 
-### 🎬 Ba bản video
+### 🎬 Bốn bản video
 
 | File | Thời lượng | Đặc điểm |
 |---|---|---|
 | `demo-project2.mp4` | 3:12 | Quay màn hình Windows Terminal thật, có tiếng (bản CLI cũ) |
 | `demo-project2-full.mp4` | 1:38 | **Render từ text — đầy đủ 100%, không bị cửa sổ che** |
-| `demo-project2-softphone.mp4` | **2:04** | **Quay thật 3 softphone MicroSIP**: gọi nội bộ, IVR bấm phím, hàng đợi, phòng họp 4084 + PIN, hộp thư 500 — có tiếng Việt hai chiều |
+| `demo-project2-softphone.mp4` | 2:04 | **Quay thật 3 softphone MicroSIP**: gọi nội bộ, IVR, queue, phòng họp 4084 + PIN, hộp thư 500 |
+| `demo-project2-softphone-thuyet-minh.mp4` | **2:12** | ⭐ Bản **có thuyết minh tiếng Việt + phụ đề + tiêu đề cảnh** — dùng để nộp/demo |
 
-Bản `softphone` được quay ngày 09/12/2026 với **3 máy thật** (6086, 8080, 1101) đăng ký
-vào 2 tổng đài; tiếng nói trong cuộc gọi đi qua **micro ảo VB-Cable** (TTS tiếng Việt)
-nên người xem nghe được hội thoại, không cần ai nói trực tiếp.
+Bản `thuyet-minh` thêm: intro "DEMO TỔNG ĐÀI ASTERISK — NHÓM 08", badge từng cảnh
+(`Cảnh 1 · Gọi nội bộ 6086 → 8080` …), phụ đề giải thích ở cạnh dưới, giọng thuyết minh
+tiếng Việt (TTS) và **tự động giảm âm lượng cuộc gọi khi thuyết minh** (sidechain ducking).
+
+Bản `softphone` (không thuyết minh) được quay ngày 09/12/2026 với **3 máy thật**
+(6086, 8080, 1101) đăng ký vào 2 tổng đài; tiếng nói trong cuộc gọi đi qua
+**micro ảo VB-Cable** (TTS tiếng Việt) nên người xem nghe được hội thoại.
 
 Bản `full`: **2358 frame = 98.25 giây**, đủ **21/21 mốc**
 (intro + 19 cảnh + outro), 41 trang, mỗi trang ≤ 26 dòng. Có bộ đếm
