@@ -81,6 +81,8 @@ echo "--- 8. PHÒNG HỌP MEETME ---"
 chk "Section [rooms] đúng chuẩn" "grep -q '^\[rooms\]' $CFGDIR/meetme.conf"
 chk "Phòng 4084 có pin" "grep -q 'conf => 4084,654321' $CFGDIR/meetme.conf"
 chk "Có adminpin 123456" "grep -q '4084,654321,123456' $CFGDIR/meetme.conf"
+chk "Phòng 4084 chạy được (ConfBridge)" \
+    "$AST -rx 'dialplan show 4084@conference' | grep -q 'ConfBridge(4084)'"
 
 echo ""
 echo "--- 9. ÂM THANH LỜI CHÀO ---"
