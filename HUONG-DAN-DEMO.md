@@ -138,9 +138,9 @@ scp root@192.168.209.144:/var/spool/asterisk/voicemail/default/5085/INBOX/msg*.w
 | **T-40'** | Trên mỗi VM: `ifconfig eth0 \| grep inet` → **ghi IP ra giấy**. Nếu khác `.144/.145` → xem mục 🆘 "IP bị đổi" |
 | **T-35'** | `asterisk -rx "core show version"` trên cả 2 → phải ra `1.6.2.24` |
 | **T-30'** | `asterisk -rx "iax2 show peers"` → phải thấy `ToB/ToA ... OK` (trunk thông). Nếu `UNKNOWN` → chờ 1 phút, xem lại mạng |
-| **T-25'** | Mở MicroSIP, kiểm tra **Online**. Gọi thử `*43` (echo) hoặc `1102` → nghe được là OK |
+| **T-25'** | Mở MicroSIP, kiểm tra **Online**. Test loa/mic: gọi `8088` → để lại lời nhắn → gọi `*97` + PIN `1234` → nghe lại chính giọng mình |
 | **T-15'** | Mở sẵn: ① VMware (2 VM cạnh nhau) ② MicroSIP ③ `BaoCao_Nhom08.pdf` ④ tab GitHub |
-| **T-5'** | Tắt thông báo Windows (Focus Assist), tăng cỡ chữ terminal: `Ctrl + Shift + +`, tắt screensaver |
+| **T-5'** | Tắt thông báo Windows (Focus Assist), tăng cỡ chữ terminal (Ctrl + cuộn chuột), tắt screensaver |
 | **T-0'** | 🎤 Bắt đầu |
 
 > 🚨 **Tuyệt đối không** `yum update`, không reboot VM sát giờ, không sửa config lúc này.
@@ -174,7 +174,7 @@ asterisk -rx "iax2 show peers"
 
 **2a. Nội bộ SIP ↔ SIP**
 - MicroSIP `A-6086` bấm **`8080`** → máy `A-8080` (profile thứ 2) reo → nhấc lên nói vài câu.
-- *(Nếu không mở được 2 profile: bấm `1102` → nghe "echo test", nói gì nghe lại đúng câu đó — chứng minh âm thanh 2 chiều.)*
+- *(Nếu không mở được 2 profile: bấm `8088` → hộp thư chưa ai nghe → để lại lời nhắn → bấm `*97` + PIN `1234` nghe lại chính giọng mình. Cách này chứng minh cả **thu** và **phát** âm thanh.)*
 
 **2b. SIP ↔ IAX (nếu có Zoiper)**
 - MicroSIP `6086` bấm **`5085`** → Zoiper reo → nhấc lên nói.
@@ -188,8 +188,8 @@ asterisk -rx "iax2 show peers"
 
 - MicroSIP profile `B-1101` (vai khách hàng) bấm **`0952014308`** → nghe **lời chào tiếng Việt** (file WAV tự thu).
 - Bấm **`1`** → nghe "xin chờ máy" → **nhạc chờ** → máy `A-8080` reo → nhấc lên nói chuyện.
-- Cúp máy. Gọi lại, bấm **`2`** → vào `tech-queue` (rrmemory, rung lần lượt) → không ai nhấc → hết 90 giây → nghe "bận" → **để lại lời nhắn**.
-- Nói: *"Phím 1 là ringall — tất cả agent cùng reo; phím 2 là rrmemory — rung lần lượt, nhớ máy vừa trực. Không ai nhấc thì khách được để lại lời nhắn, không bị cúp ngang."*
+- Cúp máy. Gọi lại, bấm **`2`** → vào `tech-queue` (rrmemory, rung lần lượt từng máy) → hết 90 giây không ai nhấc → nghe thông báo bận rồi cúp.
+- Nói: *"Phím 1 là ringall — tất cả agent cùng reo, hết thời gian thì khách được để lại lời nhắn. Phím 2 là rrmemory — rung lần lượt, nhớ máy vừa trực để chia đều tải."*
 - 🧠 Ăn điểm: *"Em đặt `TIMEOUT(digit)=4` và `TIMEOUT(response)=12`, dùng `Background` thay vì `Playback` để khách bấm phím **ngắt lời** được."*
 
 ### Cảnh 4 — Thư thoại (2') 📬
@@ -288,7 +288,7 @@ TRƯỚC KHI VÀO LỚP
 [ ] IP đúng: A=192.168.209.144   B=192.168.209.145
 [ ] asterisk -rx "iax2 show peers"  -> ToB/ToA = OK  (cả 2 máy)
 [ ] MicroSIP Online (A-6086) + profile A-8080 + B-1101
-[ ] Đã gọi thử 1102  -> nghe echo         (test loa/mic)
+[ ] Đã gọi thử 8088 -> *97 (mic + loa đều ok)
 [ ] PDF + video + demo-sound đã mở sẵn trên Desktop
 [ ] Tắt thông báo Windows, tắt screensaver, sạc đủ pin
 
