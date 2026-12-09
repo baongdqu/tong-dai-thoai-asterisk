@@ -67,7 +67,8 @@
 ## 🌙 ĐÊM NAY — LÀM TRƯỚC KHI NGỦ (~45 phút)
 
 - [ ] **1. Tải bản nộp về máy** (đừng phụ thuộc mạng lớp học)
-      → https://github.com/baongdqu/tong-dai-thoai-asterisk/releases/latest
+      → https://github.com/baongdqu/tong-dai-thoai-asterisk/releases/latest (bản nộp ZIP)
+      → dự phòng: vào repo bấm **Code → Download ZIP** (chắc chắn có `BaoCao_Nhom08.pdf` + 2 video)
       Giải nén ra `Desktop\Nhom08_Project2\` (có PDF, video, ảnh, config)
 - [ ] **2. Bật 2 VM, chạy thử 1 lần toàn bộ kịch bản** — VM có chạy được không mới là chuyện lớn, không phải slide
 - [ ] **3. Tạo snapshot** trong VMware: `VM → Snapshot → Take Snapshot`, đặt tên `DEMO-OK`
@@ -326,6 +327,7 @@ CÂU CHỐT
 |---|---|
 | Repo | https://github.com/baongdqu/tong-dai-thoai-asterisk |
 | Bản nộp ZIP | https://github.com/baongdqu/tong-dai-thoai-asterisk/releases/latest |
+| Toàn bộ file (Code → Download ZIP) | https://github.com/baongdqu/tong-dai-thoai-asterisk |
 | Báo cáo PDF | `Desktop\Nhom08_Project2\BaoCao_Nhom08.pdf` |
 | Video thật 3:12 | `Desktop\Nhom08_Project2\demo-project2.mp4` |
 | Video tổng hợp 1:38 | `Desktop\Nhom08_Project2\demo-project2-full.mp4` |
