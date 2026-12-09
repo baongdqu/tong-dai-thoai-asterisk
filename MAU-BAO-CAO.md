@@ -35,20 +35,18 @@
 | STT | Họ và tên | MSSV | Email | Công việc phụ trách |
 |:---:|---|---|---|---|
 | 1 | **Nguyễn Duy Quốc Bảo** | 23520119 | baongdqu@gmail.com | Cài đặt 2 máy ảo, cấu hình SIP/IAX, trunk liên tổng đài |
-| 2 | _(thành viên 2)_ | _(MSSV)_ | _(email)_ | Dialplan, IVR 5 phím, ghi âm lời chào |
-| 3 | _(thành viên 3)_ | _(MSSV)_ | _(email)_ | Queue/ACD, MeetMe, VoiceMail |
-| 4 | _(thành viên 4)_ | _(MSSV)_ | _(email)_ | Test, viết báo cáo, quay video demo |
+| 2 | **Nguyễn Hoàng Trung Hải** | 21520808 | 21520808@gm.uit.edu.vn | Dialplan, IVR 5 phím, ghi âm lời chào |
 
 ### Bảng phân công theo tuần
 
 | Tuần | Nội dung | Người thực hiện | Kết quả |
 |:---:|---|---|---|
-| 1 | Khảo sát đề, cài Trixbox 2 máy ảo | A | 2 VM chạy được |
-| 2 | Tạo extension, cài softphone, gọi nội bộ | A, C | Gọi nội bộ OK |
-| 3 | Trunk IAX2, route 2 chiều, gọi ra ngoài | A | Trunk lên, gọi 9 được |
-| 4 | Dialplan IVR, ghi âm lời chào | B | IVR 5 phím OK |
-| 5 | VoiceMail, MeetMe, Queue | C | Họp + hộp thư OK |
-| 6 | Test tổng thể, quay video, viết báo cáo | D + cả nhóm | Bài nộp hoàn chỉnh |
+| 1 | Khảo sát đề, cài Trixbox 2 máy ảo | Bảo | 2 VM chạy được |
+| 2 | Tạo extension, cài softphone, gọi nội bộ | Bảo, Hải | Gọi nội bộ OK |
+| 3 | Trunk IAX2, route 2 chiều, gọi ra ngoài | Bảo | Trunk lên, gọi 9 được |
+| 4 | Dialplan IVR, ghi âm lời chào | Hải | IVR 5 phím OK |
+| 5 | VoiceMail, MeetMe, Queue | Hải | Họp + hộp thư OK |
+| 6 | Test tổng thể, quay video, viết báo cáo | Hải + cả nhóm | Bài nộp hoàn chỉnh |
 
 ---
 
