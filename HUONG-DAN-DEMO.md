@@ -1,6 +1,6 @@
 ﻿# 🎤 HƯỚNG DẪN DEMO — BÁO CÁO SÁNG MAI
 
-> Dành cho buổi báo cáo **Project 2 — Xây dựng tổng đài thoại IP (Nhóm 08)**
+> Dành cho buổi báo cáo **Project 2 — Xây dựng tổng đài thoại IP (Nhóm 3)**
 > Mục tiêu: **12 phút** trình diễn trước thầy, chứng minh hệ thống **chạy thật**, không chỉ nói trên slide.
 > Repo: https://github.com/baongdqu/tong-dai-thoai-asterisk
 
@@ -81,7 +81,7 @@
 
 - [ ] **1. Tải bản nộp về máy** (đừng phụ thuộc mạng lớp học)
       → https://github.com/baongdqu/tong-dai-thoai-asterisk/releases/latest (ZIP 26.78 MB, **đã kiểm tra có PDF + 2 video**)
-      Giải nén ra `Desktop\Nhom08_Project2\`
+      Giải nén ra `Desktop\Nhom3_Project2\`
 - [ ] **2. Mở 3 shortcut MicroSIP → thử 1 vòng** (mục 🧰 bên dưới): `8088` để lại lời nhắn → `*97` + PIN `1234`; và `4084` + PIN `654321` → phải vào được phòng họp. Lỗi thì báo tôi ngay.
 - [ ] **3. Tạo snapshot** trong VMware: `VM → Snapshot → Take Snapshot`, đặt tên `DEMO-OK`
 - [ ] **4. Ngủ.** Không sửa config gì nữa sau 23h 😅
@@ -170,7 +170,7 @@ tail -5 /var/log/asterisk/boot-start.log
 | **T-35'** | `asterisk -rx "core show version"` trên cả 2 → phải ra `1.6.2.24` |
 | **T-30'** | `asterisk -rx "iax2 show peers"` → phải thấy `ToB/ToA ... OK` (trunk thông). Nếu `UNKNOWN` → chờ 1 phút |
 | **T-25'** | Mở **3 shortcut MicroSIP** → cả 3 phải **Online**. Test loa/mic: từ `6086` gọi `8088` → để lời nhắn → gọi `*97` + PIN `1234` → nghe lại giọng mình |
-| **T-15'** | Mở sẵn: ① VMware (2 VM cạnh nhau) ② 3 cửa sổ MicroSIP ③ `BaoCao_Nhom08.pdf` ④ tab GitHub |
+| **T-15'** | Mở sẵn: ① VMware (2 VM cạnh nhau) ② 3 cửa sổ MicroSIP ③ `BaoCao_Nhom3.pdf` ④ tab GitHub |
 | **T-5'** | Tắt thông báo Windows (Focus Assist), tăng cỡ chữ terminal (Ctrl + cuộn chuột), tắt screensaver |
 | **T-0'** | 🎤 Bắt đầu |
 
@@ -182,7 +182,7 @@ tail -5 /var/log/asterisk/boot-start.log
 
 ### Cảnh 0 — Mở màn (1') 🗺️
 
-- Mở `BaoCao_Nhom08.pdf` trang **sơ đồ kiến trúc** (hoặc README).
+- Mở `BaoCao_Nhom3.pdf` trang **sơ đồ kiến trúc** (hoặc README).
 - Nói: *"Hai tổng đài A và B, mỗi cái là một máy ảo CentOS 5.5 chạy Asterisk 1.6.2.24. A là công ty ABC, B đóng vai mạng PSTN bên ngoài. Hai bên nối nhau bằng trunk IAX2. Đây là 2 máy ảo đang chạy thật."*
 - Chỉ vào 2 cửa sổ VMware: *"A là .144, B là .145."*
 
@@ -356,12 +356,12 @@ CÂU CHỐT
 | Repo | https://github.com/baongdqu/tong-dai-thoai-asterisk |
 | Bản nộp ZIP | https://github.com/baongdqu/tong-dai-thoai-asterisk/releases/latest |
 | Toàn bộ file (Code → Download ZIP) | https://github.com/baongdqu/tong-dai-thoai-asterisk |
-| Báo cáo PDF | `Desktop\Nhom08_Project2\BaoCao_Nhom08.pdf` |
-| Video thật 3:12 | `Desktop\Nhom08_Project2\demo-project2.mp4` |
-| Video tổng hợp 1:38 | `Desktop\Nhom08_Project2\demo-project2-full.mp4` |
-| **Video softphone mới 2:04** | `Desktop\Nhom08_Project2\demo-project2-softphone.mp4` |
-| ⭐ **Video có thuyết minh 2:51** | `Desktop\Nhom08_Project2\demo-project2-softphone-thuyet-minh.mp4` |
-| Ảnh minh chứng | `Desktop\Nhom08_Project2\screenshots\` |
+| Báo cáo PDF | `Desktop\Nhom3_Project2\BaoCao_Nhom3.pdf` |
+| Video thật 3:12 | `Desktop\Nhom3_Project2\demo-project2.mp4` |
+| Video tổng hợp 1:38 | `Desktop\Nhom3_Project2\demo-project2-full.mp4` |
+| **Video softphone mới 2:04** | `Desktop\Nhom3_Project2\demo-project2-softphone.mp4` |
+| ⭐ **Video có thuyết minh 2:51** | `Desktop\Nhom3_Project2\demo-project2-softphone-thuyet-minh.mp4` |
+| Ảnh minh chứng | `Desktop\Nhom3_Project2\screenshots\` |
 
 ---
 

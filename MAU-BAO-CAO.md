@@ -1,4 +1,4 @@
-# 📝 MẪU BÁO CÁO — PROJECT 2 (Nhóm 08)
+# 📝 MẪU BÁO CÁO — PROJECT 2 (Nhóm 3)
 
 > File này là **khung báo cáo** bạn có thể copy sang Word rồi điền thông tin nhóm.
 > Cấu trúc bám đúng yêu cầu nộp bài trong `VOIP-IPPBX.pdf` mục C.

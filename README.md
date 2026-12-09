@@ -330,7 +330,7 @@ Xem ở [`screenshots/output/`](screenshots/output/) — mỗi bộ có 3 dạng
 | `demo-project2-softphone.mp4` | 2:04 | **Quay thật 3 softphone MicroSIP**: gọi nội bộ, IVR, queue, phòng họp 4084 + PIN, hộp thư 500 |
 | `demo-project2-softphone-thuyet-minh.mp4` | **2:51** | ⭐ Bản **thuyết minh tiếng Việt 4 giọng + phụ đề + nhạc nền**: mỗi cảnh có **khung hình dừng (freeze)** để đọc thuyết minh, xong mới chạy footage — **không chồng tiếng** |
 
-Bản `thuyet-minh` cấu trúc: intro `DEMO TỔNG ĐÀI ASTERISK — NHÓM 08` → **thẻ cảnh** (ảnh dừng + thuyết minh + phụ đề)
+Bản `thuyet-minh` cấu trúc: intro `DEMO TỔNG ĐÀI ASTERISK — NHÓM 3` → **thẻ cảnh** (ảnh dừng + thuyết minh + phụ đề)
 → **footage thật** (âm thanh cuộc gọi gốc, có badge cảnh + nhãn *âm thanh gốc*) → … → outro.
 **Bốn giọng tách biệt** để người nghe phân biệt vai: dẫn chuyện (nam trầm), kỹ thuật viên (nam cao),
 khách hàng (nữ cao), điều phối viên (nữ trầm) — cao độ đo thực tế 124–260 Hz.
@@ -347,7 +347,7 @@ Bản `full`: **2358 frame = 98.25 giây**, đủ **21/21 mốc**
 
 ### 📕 Báo cáo PDF
 
-`BaoCao_Nhom08.pdf` — **27 trang A4**, có:
+`BaoCao_Nhom3.pdf` — **27 trang A4**, có:
 - Trang bìa + thông tin nhóm
 - **15 ảnh minh chứng nhúng trực tiếp** (không cần mở folder riêng)
 - Bảng sơ đồ số, bảng 13 chức năng, bảng 9 lỗi gặp phải
@@ -445,8 +445,8 @@ project-tong-dai-thoai/
 │   ├── test.sh                  # 44 mục kiểm thử trên VM
 │   └── package.py               # đóng gói bài nộp
 │
-├── BaoCao_Nhom08.pdf            # 📕 BÁO CÁO 27 TRANG, 15 ảnh nhúng
-├── BaoCao_Nhom08.html           #    cùng nội dung dạng web
+├── BaoCao_Nhom3.pdf            # 📕 BÁO CÁO 27 TRANG, 15 ảnh nhúng
+├── BaoCao_Nhom3.html           #    cùng nội dung dạng web
 ├── demo-project2.mp4            # 🎬 video quay màn hình thật (3:12)
 ├── demo-project2-full.mp4       # 🎬 video render từ text, ĐẦY ĐỦ (1:38 · 2358 frame)
 ├── demo-audio.mp3               # 🔊 12 lời chào ghép (104s)
@@ -506,7 +506,7 @@ Dự án phục vụ mục đích học tập. Tài liệu gốc của môn họ
 
 <div align="center">
 
-**Nhóm 08** — Công nghệ Truyền thông Đa phương tiện (NT536)
+**Nhóm 3** — Công nghệ Truyền thông Đa phương tiện (NT536)
 
 TP. Hồ Chí Minh, tháng 12 năm 2026
 

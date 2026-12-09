@@ -1,7 +1,7 @@
-TITLE: 14. KẾT QUẢ KIỂM THỬ TỰ ĐỘNG — 44 MỤC
+﻿TITLE: 14. KẾT QUẢ KIỂM THỬ TỰ ĐỘNG — 44 MỤC
 SUB: Toàn bộ output test.sh, không cắt dòng nào
 ================================================================
-  KIEM THU TONG DAI ABC — PROJECT 2  (Nhom 08)
+  KIEM THU TONG DAI ABC — PROJECT 2  (Nhom 3)
   08/12/2026 15:30:24
 ================================================================
 

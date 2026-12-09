@@ -4,8 +4,8 @@
 package.py — Đóng gói bài nộp Project 2 thành 1 file ZIP theo đúng yêu cầu đề.
 
 Cấu trúc ZIP:
-    Nhom08_Project2/
-    ├── BaoCao_Nhom08.md          (khung báo cáo, điền tên rồi xuất PDF)
+    Nhom3_Project2/
+    ├── BaoCao_Nhom3.md          (khung báo cáo, điền tên rồi xuất PDF)
     ├── README.md                 (hướng dẫn triển khai)
     ├── HUONG-DAN-LIEN-TONG-DAI.md
     ├── demo-project2.mp4         (video demo)
@@ -23,8 +23,8 @@ import zipfile
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = r"C:\Users\s3cr3t\My Drive\baongdqu@gmail.com\( network engineering )\project - xây dựng tổng đài thoại"
-ROOT = "Nhom08_Project2"
-OUT = os.path.join(BASE, "Nhom08_Project2.zip")
+ROOT = "Nhom3_Project2"
+OUT = os.path.join(BASE, "Nhom3_Project2.zip")
 
 
 def add_dir(zf, src, dst_prefix):
@@ -52,13 +52,13 @@ def main():
         os.remove(OUT)
 
     print("=" * 64)
-    print("  DONG GOI BAI NOP — NHOM 08")
+    print("  DONG GOI BAI NOP — NHOM 3")
     print("=" * 64)
 
     total = 0
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         # Tài liệu
-        total += add_file(zf, os.path.join(BASE, "MAU-BAO-CAO.md"), "BaoCao_Nhom08.md")
+        total += add_file(zf, os.path.join(BASE, "MAU-BAO-CAO.md"), "BaoCao_Nhom3.md")
         total += add_file(zf, os.path.join(BASE, "README.md"), "README.md")
         total += add_file(zf, os.path.join(BASE, "HUONG-DAN-LIEN-TONG-DAI.md"),
                           "HUONG-DAN-LIEN-TONG-DAI.md")
